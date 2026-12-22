@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jyotirmoy Laha - Resume</title>
+<style>
+@font-face { font-family: Archivo; src: url(../fonts/archivo-latin.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 210mm; min-height: 297mm; padding: 12mm 14mm 10mm; font: 400 9.9pt/1.44 Archivo, Arial, sans-serif; color: #0e1416; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5mm; border-bottom: 2.2pt solid #d62612; }
+h1 { font-size: 31pt; font-weight: 850; line-height: .9; letter-spacing: -.03em; }
+header p { margin-top: 2.6mm; font-size: 11pt; font-weight: 500; }
+header ul { list-style: none; text-align: right; font-size: 9pt; line-height: 1.5; }
+section { display: grid; grid-template-columns: 31mm 1fr; column-gap: 6mm; padding-top: 4mm; }
+section + section { margin-top: 3.8mm; border-top: .5pt solid #b9c2c5; }
+h2 { font-size: 10.5pt; font-weight: 750; color: #c4200d; }
+h3 { font-size: 10.6pt; font-weight: 700; line-height: 1.3; }
+.item + .item { margin-top: 3mm; }
+.row { display: flex; justify-content: space-between; gap: 6mm; }
+.row span { flex: none; font-size: 9pt; }
+.sub { font-weight: 500; }
+.item ul { padding-left: 3.6mm; }
+.tech { color: #46545a; font-size: 9pt; }
+.skills p + p { margin-top: .9mm; }
+</style>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Jyotirmoy Laha</h1>
+        <p>Android, full-stack and audio AI developer</p>
+    </div>
+    <ul>
+        <li>Durgapur, West Bengal, India</li>
+        <li><a href="mailto:jyotirmoy713128@gmail.com">jyotirmoy713128@gmail.com</a></li>
+        <li><a href="https://jyotirmoy-portfolio.onrender.com">jyotirmoy-portfolio.onrender.com</a></li>
+        <li><a href="https://github.com/JyotirmoyLaha">github.com/JyotirmoyLaha</a></li>
+        <li><a href="https://www.linkedin.com/in/jyotirmoylaha2005/">linkedin.com/in/jyotirmoylaha2005</a></li>
+    </ul>
+</header>
+
+<section>
+    <h2>Experience</h2>
+    <div class="item">
+        <div class="row"><h3>Research and Development Intern</h3><span>Aug 2026 – Present</span></div>
+        <p class="sub">Ramakrishna Mission Vidyamandira, Belur Math, Howrah</p>
+        <ul>
+            <li>Work in the R&amp;D Cell of the Department of Computer Science and Electronics</li>
+            <li>Help with active research projects and experiments</li>
+            <li>Review literature, collect and analyse data, and write up results with the faculty</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div>
+        <div class="item">
+            <div class="row"><h3>Ambulance</h3><span>Team project</span></div>
+            <ul>
+                <li>One Android app for patients and drivers, with a web admin dashboard</li>
+                <li>Offers each booking to the ambulance that can arrive soonest by road</li>
+                <li>Live tracking, fares agreed before the trip, a pickup code and in-app voice calls</li>
+            </ul>
+            <p class="tech">React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC, React</p>
+        </div>
+        <div class="item">
+            <div class="row"><h3>Smart Dialer</h3><span>Personal project</span></div>
+            <ul>
+                <li>Android app for internet voice calls, with call recording and synced history</li>
+                <li>Checks the caller’s voice during the call and marks it as genuine, AI-generated or edited</li>
+                <li>Runs the voice model on the phone, so no audio is uploaded for the check</li>
+            </ul>
+            <p class="tech">Kotlin, Jetpack Compose, WebRTC, ONNX Runtime, PyTorch, FastAPI, PostgreSQL, Firebase</p>
+        </div>
+        <div class="item">
+            <div class="row"><h3>Audio Insight</h3><span>Team project</span></div>
+            <ul>
+                <li>Speech and audio analysis tool that cleans up recordings and separates the speakers</li>
+                <li>Writes timed transcripts in Hindi, Bengali and English, with a timeline for each speaker</li>
+            </ul>
+            <p class="tech">Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript, Docker</p>
+        </div>
+        <div class="item">
+            <div class="row"><h3>Social Pulse</h3><span>Team project</span></div>
+            <ul>
+                <li>Dashboard that groups public posts on chosen topics and sends email alerts</li>
+            </ul>
+            <p class="tech">React, TypeScript, Node.js, Express, Python, FastAPI, PostgreSQL</p>
+        </div>
+        <div class="item">
+            <div class="row"><h3>Phatak Live</h3><span><a href="https://github.com/JyotirmoyLaha/phatak-live">github.com/JyotirmoyLaha/phatak-live</a></span></div>
+            <ul>
+                <li>Android app that shows if a railway level crossing is open or closed, and when it will reopen</li>
+                <li>Works out gate times from train movements and live delays; in English, Hindi and Bengali</li>
+            </ul>
+            <p class="tech">Kotlin, Jetpack Compose</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <div class="skills">
+        <p><b>Languages:</b> Python, JavaScript, TypeScript, Kotlin, Go, C, SQL</p>
+        <p><b>Mobile and web:</b> Jetpack Compose, React Native, Expo, React, Next.js, Tailwind CSS, WebRTC</p>
+        <p><b>Backend and data:</b> FastAPI, Flask, Node.js, Express, PostgreSQL, Redis, Celery, Firebase</p>
+        <p><b>AI and ML:</b> PyTorch, Hugging Face, Whisper, ONNX Runtime, OpenCV</p>
+        <p><b>Tools:</b> Git, GitHub, Docker, Playwright, Pytest, Postman, Render, Vercel</p>
+    </div>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <div class="item">
+        <div class="row"><h3>Bachelor of Computer Applications (BCA)</h3><span>2024 – 2027</span></div>
+        <p class="sub">Dr. B.C. Roy Academy of Professional Courses, Durgapur (MAKAUT)</p>
+        <p>Third year</p>
+    </div>
+</section>
+
+<section>
+    <h2>Activities</h2>
+    <div>
+        <p><b>National Entrepreneurship Challenge 2025</b>, E-Cell, IIT Bombay: Rank 81, Basic Track</p>
+        <p><b>Illuminate Entrepreneurship Workshop</b>, Nov 2025: coordinator, with E-Cell, IIT Bombay</p>
+    </div>
+</section>
+</body>
+</html>

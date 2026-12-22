@@ -57,6 +57,13 @@
         </nav>
     </header>
 
+    <!-- Opening: a sound wave becomes the name, then the panel lifts and it becomes the hero sphere -->
+    <div id="splash" class="splash" data-ink="#e1e6e8" data-accent="#ff4a30">
+        <div class="splash-stage" data-shape="wave" data-fit="width" aria-hidden="true"></div>
+        <div class="splash-stage" data-shape="name" data-fit="width" data-zoom="0.88" aria-hidden="true"></div>
+        <button type="button">Skip</button>
+    </div>
+
     <canvas id="sculpture" aria-hidden="true"></canvas>
 
     <main id="main">
@@ -92,7 +99,7 @@
             <div class="chapter-body">
                 <div class="chapter-text">
                     <p class="chapter-line">An app for booking ambulances.</p>
-                    <p>One Android app for patients and drivers. The server offers each booking to the ambulance that can reach the pickup soonest by road, and widens the search if nobody answers. Patients and drivers can call each other inside the app without sharing phone numbers.</p>
+                    <p>One Android app for patients and drivers. The server offers each booking to the ambulance that can reach the pickup soonest by road, and widens the search if nobody answers. Patients and drivers can call each other inside the app without sharing phone numbers. I built this with a team.</p>
                     <dl class="facts"><div><dt>for a driver to answer before the next one is asked</dt><dd>20 s</dd></div><div><dt>widest search around the pickup</dt><dd>80 km</dd></div><div><dt>in the pickup code that starts the trip</dt><dd>4 digits</dd></div></dl>
                     <p class="built"><strong>Built with</strong> React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC and React.</p>
                     
@@ -120,7 +127,7 @@
             <div class="chapter-body">
                 <div class="chapter-text">
                     <p class="chapter-line">A tool for speech and audio analysis.</p>
-                    <p>It cleans up the sound, works out who is speaking and writes a timed transcript in Hindi, Bengali or English. Each speaker gets their own timeline of speech, silence and tone of voice.</p>
+                    <p>It cleans up the sound, works out who is speaking and writes a timed transcript in Hindi, Bengali or English. Each speaker gets their own timeline of speech, silence and tone of voice. I built this with a team.</p>
                     <dl class="facts"><div><dt>detected sentence by sentence</dt><dd>3 languages</dd></div><div><dt>transcript and timeline</dt><dd>Per speaker</dd></div></dl>
                     <p class="built"><strong>Built with</strong> Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript and Docker.</p>
                     
