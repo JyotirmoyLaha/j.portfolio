@@ -32,6 +32,7 @@ body {
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+[tabindex="-1"]:focus { outline: none; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--ink); color: var(--fog); }
 
@@ -66,6 +67,15 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .nav nav { display: flex; gap: clamp(16px, 2.2vw, 36px); }
 .nav nav a:hover { text-decoration: underline; }
 #menu-toggle { display: none; }
+
+/* ---------- Splash ---------- */
+.splash { position: fixed; inset: 0; z-index: 20; background: var(--ink); color: var(--fog); animation: lift .9s cubic-bezier(.76, 0, .24, 1) 9s forwards; }
+.splash.lift { animation: lift-now .95s cubic-bezier(.76, 0, .24, 1) forwards; }
+.splash-stage { position: absolute; inset: 0; }
+.splash button { position: absolute; right: var(--gutter); bottom: 24px; min-height: 44px; padding: 0 4px; font-weight: 600; }
+.splashing #sculpture { z-index: 21; }
+@keyframes lift-now { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* ---------- Hero ---------- */
 .hero { min-height: 100svh; padding-top: calc(var(--nav) + 1.5vh); padding-bottom: clamp(20px, 3.4vh, 40px); display: flex; flex-direction: column; justify-content: space-between; overflow: clip; }
@@ -137,7 +147,8 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .graph .l2 { background: #e8705f; }
 .graph .l3 { background: var(--red); }
 .graph .l4 { background: #7c1206; }
-.activity p { margin-top: 14px; font-weight: 600; }
+.activity p { margin-top: 6px; font-weight: 600; }
+.activity a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .rows { border-bottom: 1px solid #0e141640; }
 .rows a { display: grid; grid-template-columns: 1fr 11rem 11rem; gap: 6px 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid #0e141640; text-decoration: none; }
@@ -150,7 +161,7 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .contact { --bg: var(--ink); --fg: var(--fog); min-height: 100svh; display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto; column-gap: 4vw; padding-top: calc(var(--nav) + 4vh); padding-bottom: 28px; }
 .contact-main { align-self: center; }
 .contact h2 { font-size: clamp(3.2rem, 9.4vw, 10rem); font-weight: 850; line-height: .88; letter-spacing: -.035em; }
-.mail { display: inline-block; margin-top: 2.4rem; font-size: clamp(1.15rem, 2.2vw, 2rem); font-weight: 600; }
+.mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2rem; font-size: clamp(1.15rem, 2.2vw, 2rem); font-weight: 600; }
 .contact .stage { min-height: 320px; }
 .contact footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-right: 84px; font-weight: 600; }
 .contact footer a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -181,6 +192,10 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
     .panel > .hero-stage { right: 6vw; bottom: 17svh; width: 82vw; height: 54svh; }
 }
 
+#jchat-new, #jchat-close { width: 40px; height: 40px; }
+#jchat-input, #jchat-send { min-height: 44px; }
+#jchat-send { min-width: 44px; }
+
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
     #menu-toggle { display: inline-flex; padding: 0 4px; z-index: 1; }
@@ -188,7 +203,7 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
     .nav.open nav { visibility: visible; opacity: 1; }
     .nav nav a { min-height: 60px; }
 
-    .panel > .name { font-size: 14.8vw; }
+    .panel > .name { font-size: 14.2vw; }
     .panel > .hero-stage { right: 0; left: 0; bottom: auto; top: 27svh; width: 100%; height: 40svh; }
     .hero-foot { gap: 16px; }
     .hero-line { flex-basis: 100%; }
@@ -214,6 +229,7 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .splash { display: none; }
     :root { scroll-behavior: auto; }
     * { transition: none !important; animation: none !important; }
 }

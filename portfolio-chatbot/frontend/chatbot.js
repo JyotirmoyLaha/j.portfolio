@@ -157,7 +157,7 @@ const CHATBOT_API_URL = "https://portfolio-chatbot-38ce.onrender.com/chat";
       <div id="jchat-suggestions"></div>
       <div id="jchat-input-area">
         <input id="jchat-input" type="text" placeholder="Ask me anything... (Enter to send)" maxlength="500" autocomplete="off"/>
-        <button id="jchat-send">
+        <button id="jchat-send" aria-label="Send message">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="22" y1="2" x2="11" y2="13"/>

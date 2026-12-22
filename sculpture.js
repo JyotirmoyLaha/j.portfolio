@@ -66,6 +66,32 @@
             });
         },
 
+        wave() {
+            // Thin strands across the whole screen; the shader makes them move
+            const strands = 26, each = Math.floor(N / strands), pts = [];
+            for (let s = 0; s < strands; s++) for (let i = 0; i < each; i++) {
+                pts.push([-1.08 + 2.16 * i / (each - 1), 0, (s / (strands - 1) - 0.5) * 0.7, s % 9 === 4 ? 1 : 0]);
+            }
+            return pts;
+        },
+
+        name() {
+            const c = document.createElement('canvas'), w = 1200, h = 190, pts = [];
+            c.width = w;
+            c.height = h;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.font = '850 170px Archivo, Arial, sans-serif';
+            x.textAlign = 'center';
+            x.textBaseline = 'middle';
+            x.fillText('JYOTIRMOY', w / 2, h / 2 + 6, w - 10);
+            const d = x.getImageData(0, 0, w, h).data;
+            const step = N > 9000 ? 2.7 : 3.7;
+            for (let i = 0; i < w; i += step) for (let j = 0; j < h; j += step) {
+                if (d[(Math.floor(j) * w + Math.floor(i)) * 4 + 3] > 128) pts.push([(i / w - 0.5) * 2, (h / 2 - j) / w * 2, 0, 0]);
+            }
+            return pts;
+        },
+
         voice() {
             const pts = [], rings = 74, total = N;
             let sum = 0;
@@ -248,7 +274,7 @@
     const VERT = `
     attribute vec4 from; attribute vec4 to; attribute float seed;
     uniform vec2 view, centerA, centerB, pointer;
-    uniform float sizeA, sizeB, m, time, dpr, voiceAmt, specAmt, level, dot_;
+    uniform float sizeA, sizeB, m, time, dpr, voiceAmt, specAmt, waveAmt, level, dot_;
     uniform vec2 rotA, rotB;
     uniform float bands[${BANDS}];
     varying float accent, depth;
@@ -276,6 +302,9 @@
         p.y += specAmt * h;
         accent = max(accent, specAmt * smoothstep(.2, .5, h));
 
+        float swell = exp(-p.x * p.x * 2.4) * (.55 + .45 * sin(time * 2.6));
+        p.y += waveAmt * swell * (.16 * sin(p.x * 11. - time * 7. + p.z * 5.) + .09 * sin(p.x * 23. + time * 5. - p.z * 8.));
+
         vec2 r = mix(rotA, rotB, k);
         float cy = cos(r.x), sy = sin(r.x), cx = cos(r.y), sx = sin(r.y);
         p = vec3(cy * p.x + sy * p.z, p.y, cy * p.z - sy * p.x);
@@ -290,7 +319,7 @@
         at += normalize(away + .001) * push * size * .06;
 
         gl_Position = vec4(at.x / view.x * 2. - 1., 1. - at.y / view.y * 2., 0., 1.);
-        gl_PointSize = max(1.5, dot_ * persp * (size / 640.) * (.75 + .5 * depth) + .5) * dpr;
+        gl_PointSize = max(1.5, dot_ * persp * min(size / 640., 1.6) * (.75 + .5 * depth) + .5) * dpr;
     }`;
     const FRAG = `
     precision highp float;
@@ -339,10 +368,12 @@
 
     /* ---------- Page state ---------- */
     const stages = [...document.querySelectorAll('[data-shape]')].map(el => ({
-        el, name: el.dataset.shape, yaw: +el.dataset.yaw || 0, pitch: +el.dataset.pitch || 0, zoom: +el.dataset.zoom || 1
+        el, name: el.dataset.shape, yaw: +el.dataset.yaw || 0, pitch: +el.dataset.pitch || 0, zoom: +el.dataset.zoom || 1,
+        wide: el.dataset.fit === 'width', splash: !!el.closest('#splash')
     }));
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-    const panels = [...document.querySelectorAll('[data-ink]')].map(el => ({ el, ink: hex(el.dataset.ink), accent: hex(el.dataset.accent) }));
+    const splash = document.getElementById('splash');
+    const panels = [...document.querySelectorAll('[data-ink]')].filter(el => el !== splash).map(el => ({ el, ink: hex(el.dataset.ink), accent: hex(el.dataset.accent) }));
 
     let W, H, dpr;
     function resize() {
@@ -366,8 +397,8 @@
 
     const weight = (stage, name) => (stage && stage.name === name ? 1 : 0);
     let fromPts = shape('scatter'), toPts = fromPts;
-    let prev = null, now = null, started = 0, m = 1, alpha = 0;
-    const DURATION = 1500;
+    const cover = { ink: hex(splash.dataset.ink), accent: hex(splash.dataset.accent) };
+    let prev = null, now = null, started = 0, m = 1, alpha = 0, duration = 1500;
     bind('from', fromPts, 4);
     bind('to', toPts, 4);
 
@@ -385,10 +416,10 @@
 
     function place(stage, t) {
         const r = stage.el.getBoundingClientRect();
-        const spin = STILL ? 0 : stage.name === 'voice' ? t * 0.12 : Math.sin(t * 0.35) * 0.28;
+        const spin = STILL ? 0 : stage.name === 'voice' ? t * 0.12 : stage.splash ? 0 : Math.sin(t * 0.35) * 0.28;
         return {
             x: r.left + r.width / 2, y: r.top + r.height / 2,
-            size: Math.min(r.width, r.height * 1.25) * stage.zoom,
+            size: (stage.wide ? r.width : Math.min(r.width, r.height * 1.25)) * stage.zoom,
             yaw: stage.yaw + spin + pointer.sx * 0.7, pitch: stage.pitch + pointer.sy * 0.45
         };
     }
@@ -406,7 +437,10 @@
 
         // The stage nearest the middle of the screen owns the particles
         let best = null, bestGap = Infinity;
-        for (const s of stages) {
+        const act = window.splashAct; // 'wave', 'name', or empty once the page is showing
+        if (act) best = stages.find(s => s.splash && s.name === act);
+        else for (const s of stages) {
+            if (s.splash) continue;
             const r = s.el.getBoundingClientRect();
             if (!r.width || r.bottom < 0 || r.top > H) continue;
             const gap = Math.abs((r.top + r.bottom) / 2 - H / 2);
@@ -420,8 +454,9 @@
             prev = now;
             now = best;
             started = ms;
+            duration = act ? 1050 : 1500;
         }
-        m = STILL ? 1 : Math.min(1, (ms - started) / DURATION);
+        m = STILL ? 1 : Math.min(1, (ms - started) / duration);
         alpha = STILL ? (best ? 1 : 0) : alpha + ((best ? 1 : 0) - alpha) * 0.09;
         dirty = false;
         gl.clearColor(0, 0, 0, 0);
@@ -446,17 +481,26 @@
         gl.uniform1f(U('dot_'), N > 9000 ? 3.1 : 3.9);
         gl.uniform1f(U('voiceAmt'), weight(prev, 'voice') * (1 - m) + weight(now, 'voice') * m);
         gl.uniform1f(U('specAmt'), weight(prev, 'spectrum') * (1 - m) + weight(now, 'spectrum') * m);
+        gl.uniform1f(U('waveAmt'), weight(prev, 'wave') * (1 - m) + weight(now, 'wave') * m);
         gl.uniform1f(U('level'), live);
         gl.uniform1fv(U('bands'), bands);
         gl.uniform1f(U('viewH'), H);
         gl.uniform1f(U('alpha'), alpha);
 
         const tops = new Float32Array(MAX_PANELS).fill(1e6), inks = new Float32Array(MAX_PANELS * 3), hots = new Float32Array(MAX_PANELS * 3);
+        // While the splash lifts, dots above its edge keep its colours and dots below take the page's
+        const edge = splash.hidden ? 0 : splash.getBoundingClientRect().bottom;
         let i = 0;
+        if (edge > 0) {
+            tops[0] = -1;
+            inks.set(cover.ink, 0);
+            hots.set(cover.accent, 0);
+            i = 1;
+        }
         for (const p of panels) {
             const r = p.el.getBoundingClientRect();
-            if (r.bottom <= 0 || r.top >= H || !r.height || i >= MAX_PANELS) continue;
-            tops[i] = r.top;
+            if (r.bottom <= edge || r.top >= H || !r.height || i >= MAX_PANELS) continue;
+            tops[i] = Math.max(r.top, edge);
             inks.set(p.ink, i * 3);
             hots.set(p.accent, i * 3);
             i++;
@@ -467,5 +511,12 @@
         gl.drawArrays(gl.POINTS, 0, N);
     }
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.hidden = true; });
-    document.fonts.ready.then(() => requestAnimationFrame(frame));
+    document.fonts.ready.then(() => {
+        // Work out the opening shapes before anything moves, so nothing stutters mid-splash
+        if (window.splashAct) ['wave', 'name', 'voice'].forEach(shape);
+        requestAnimationFrame(ms => {
+            frame(ms);
+            dispatchEvent(new Event('sculpture-ready'));
+        });
+    });
 })();

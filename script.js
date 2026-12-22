@@ -2,6 +2,12 @@
 const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 
+// Refreshing always starts from the top of the page, unless a journal entry is open
+history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && !location.hash.startsWith('#blog')) {
+    history.replaceState(null, '', location.pathname + location.search);
+}
+
 function escapeHTML(value) {
     return String(value)
         .replace(/&/g, '&amp;')
@@ -10,6 +16,49 @@ function escapeHTML(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
+
+/* ===================== SPLASH =====================
+   sculpture.js reads window.splashAct to know which shape to hold. Any key, click,
+   tap or scroll skips it. Reading a journal link goes straight to the page. */
+(function initSplash() {
+    const splash = $('splash');
+    const root = document.documentElement;
+    let lifted = false;
+    const timers = [];
+
+    function finish() {
+        splash.hidden = true;
+        root.classList.remove('splashing');
+    }
+    function lift() {
+        if (lifted) return;
+        lifted = true;
+        timers.forEach(clearTimeout);
+        window.splashAct = '';
+        splash.classList.add('lift');
+        dispatchEvent(new Event('splash-lift'));
+        setTimeout(finish, 1000);
+        ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => removeEventListener(e, lift));
+    }
+
+    if (STILL || location.hash) {
+        lifted = true;
+        window.splashAct = '';
+        finish();
+        return;
+    }
+    root.classList.add('splashing');
+    window.splashAct = 'wave';
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, lift, { passive: true }));
+    // The clock starts with the first particle frame, so a slow phone still sees all of it
+    const waiting = setTimeout(lift, 4000);
+    timers.push(waiting);
+    addEventListener('sculpture-ready', () => {
+        if (lifted) return;
+        clearTimeout(waiting);
+        timers.push(setTimeout(() => { window.splashAct = 'name'; }, 1500), setTimeout(lift, 3300));
+    }, { once: true });
+})();
 
 /* ===================== MICROPHONE =====================
    Audio is measured in the browser and never recorded or sent. The sculpture and
@@ -96,7 +145,9 @@ function escapeHTML(value) {
     if (STILL) return;
 
     const pointer = { x: 0, y: 0, active: false };
-    const intro = performance.now() + 250;
+    // The sweep through the letters starts as the splash lifts
+    let intro = $('splash').hidden ? performance.now() + 250 : Infinity;
+    addEventListener('splash-lift', () => { intro = performance.now() + 300; });
     let visible = true, running = false;
 
     function frame(now) {
@@ -211,17 +262,19 @@ function renderPost(content) {
 
     const views = { home: $('home-view'), list: $('blog-list'), post: $('blog-detail') };
     const title = document.title;
-    let current = 'home', homeScroll = 0;
+    const scrolls = { home: 0, list: 0 };
+    let current = 'home';
+    const jump = top => scrollTo({ top, behavior: 'instant' });
+
+    addEventListener('scroll', () => { if (current in scrolls) scrolls[current] = scrollY; }, { passive: true });
 
     function show(view) {
-        if (current === 'home' && view !== 'home') homeScroll = lastHomeScroll;
-        Object.entries(views).forEach(([key, el]) => { el.hidden = key !== view; });
         const was = current;
+        current = '';
+        Object.entries(views).forEach(([key, el]) => { el.hidden = key !== view; });
         current = view;
         return was;
     }
-    let lastHomeScroll = 0;
-    addEventListener('scroll', () => { if (current === 'home') lastHomeScroll = scrollY; }, { passive: true });
 
     function route() {
         const hash = location.hash;
@@ -232,23 +285,45 @@ function renderPost(content) {
             $('detail-content').innerHTML = renderPost(post.content);
             show('post');
             document.title = `${post.title} | Jyotirmoy Laha`;
-            scrollTo({ top: 0, behavior: 'instant' });
+            jump(0);
         } else if (hash.startsWith('#blog')) {
-            show('list');
+            const top = scrolls.list;
+            const was = show('list');
             document.title = 'Journal | Jyotirmoy Laha';
-            scrollTo({ top: 0, behavior: 'instant' });
+            jump(was === 'post' ? top : 0);
         } else {
+            const top = scrolls.home;
             const was = show('home');
             document.title = title;
-            if (was !== 'home') {
-                const target = hash.length > 1 && document.getElementById(hash.slice(1));
-                if (target) target.scrollIntoView({ behavior: 'instant' });
-                else scrollTo({ top: homeScroll, behavior: 'instant' });
-            }
+            const target = hash.length > 1 && document.getElementById(hash.slice(1));
+            if (target) target.scrollIntoView({ behavior: 'instant' });
+            else if (was !== 'home') jump(top);
+            // Section names never stay in the address, so refreshing can't get stuck on one
+            if (hash) history.replaceState(null, '', location.pathname + location.search);
         }
         window.paintNav();
     }
-    addEventListener('hashchange', route);
+
+    // Section links: scroll there without touching the address
+    document.addEventListener('click', e => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link || link.hash.startsWith('#blog') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        if (current !== 'home') {
+            history.pushState(null, '', location.pathname + location.search);
+            show('home');
+            document.title = title;
+            target.scrollIntoView({ behavior: 'instant' });
+            window.paintNav();
+        } else target.scrollIntoView();
+        // Move keyboard focus along with the view
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+    });
+
+    addEventListener('popstate', route);
     route();
 })();
 

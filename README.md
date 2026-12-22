@@ -17,6 +17,8 @@ One particle sculpture follows you down the page and rebuilds itself for each pr
 | **[Phatak Live](https://github.com/JyotirmoyLaha/phatak-live)** | Whether a rail gate is open, when it reopens, and the train behind it | Kotlin, Jetpack Compose |
 | **[SkyCast](https://j-weather.onrender.com)** | Weather, air quality and forecast ([code](https://github.com/JyotirmoyLaha/j.weather)) | JavaScript |
 
+The page opens with those particles as a sound wave that turns into my name. Any key, tap or scroll skips it.
+
 ## How it is made
 
 Plain HTML, CSS and JavaScript, with no framework or animation library.
@@ -29,9 +31,10 @@ Plain HTML, CSS and JavaScript, with no framework or animation library.
 | `script.js` | Hero letters, microphone, navigation, journal, contribution graph |
 | `blog-posts.js` | Journal entries, shown at `#blog` and `#blog/:id` |
 | `portfolio-chatbot/` | Chat widget and its FastAPI + Groq backend |
+| `resume/resume.html` | Source of the résumé PDF. Edit it, then print to PDF (A4, no margins) as `Jyotirmoy_Laha_Resume.pdf` |
 | `cli-card/` | The `npx jyotirmoy-laha` terminal card |
 
-With `prefers-reduced-motion` on, the particles hold still and nothing animates.
+With `prefers-reduced-motion` on, the splash is skipped, the particles hold still and nothing animates.
 
 ## Run it
 
