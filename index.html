@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jyotirmoy Laha — Developer</title>
-    <meta name="description" content="Portfolio of Jyotirmoy Laha — a BCA student and full-stack developer specializing in Python, JavaScript, AI/ML, and modern web development. Explore projects, skills, and blog posts.">
-    <meta name="keywords" content="Jyotirmoy Laha, portfolio, developer, BCA, Python, JavaScript, full-stack, AI, ML, web development">
-    <meta name="theme-color" content="#060607">
+    <title>Jyotirmoy Laha | Developer</title>
+    <meta name="description" content="Jyotirmoy Laha builds Android apps, real-time systems and audio AI. BCA student in Durgapur and R&amp;D intern at Ramakrishna Mission Vidyamandira.">
+    <meta name="theme-color" content="#e1e6e8">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Jyotirmoy Laha | Developer">
+    <meta property="og:description" content="Android apps, real-time systems and audio AI.">
+    <meta property="og:url" content="https://jyotirmoy-portfolio.onrender.com/">
+    <meta property="og:image" content="https://jyotirmoy-portfolio.onrender.com/images/portfolio.webp">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Security policy: no inline script/handlers, only the hosts this page actually uses.
-         ws://localhost:* is for the Vite dev server's live reload only.
-         frame-ancestors and X-Frame-Options are ignored in <meta>; they must be set as
-         response headers on the host (see the security notes in the README). -->
+    <!-- Only the hosts this page actually uses. ws://localhost is the Vite dev server's live reload.
+         frame-ancestors and X-Frame-Options must be set as response headers on the host (see README). -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
-        script-src 'self' https://unpkg.com;
-        style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
-        font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
-        img-src 'self' data: https://cdn.jsdelivr.net https://cdn.simpleicons.org;
+        script-src 'self';
+        style-src 'self';
+        font-src 'self';
+        img-src 'self' data:;
         connect-src 'self' https://portfolio-chatbot-38ce.onrender.com https://github-contributions-api.jogruber.de ws://localhost:*;
         object-src 'none';
         base-uri 'self';
@@ -28,713 +30,220 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/webp" href="images/profile.webp">
     <link rel="apple-touch-icon" href="images/profile.webp">
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="portfolio-chatbot/frontend/chatbot.css">
     <link rel="stylesheet" href="styles.css">
 
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"
-        integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
     <script src="blog-posts.js" defer></script>
     <script src="script.js" defer></script>
-    <script src="works-gl.js" defer></script>
-    <script src="site-fx.js" defer></script>
+    <script src="sculpture.js" defer></script>
     <script src="portfolio-chatbot/frontend/chatbot.js" defer></script>
 </head>
 
-<body class="is-loading">
+<body>
+    <a href="#main" class="skip">Skip to content</a>
 
-    <a href="#portfolio-view" class="skip-to-content">Skip to main content</a>
+    <header id="nav" class="nav">
+        <a class="nav-name" href="#top">Jyotirmoy Laha</a>
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <nav id="nav-links" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#stack">Stack</a>
+            <a href="#journal">Journal</a>
+            <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Film grain + vignette that sit above everything -->
-    <div class="grain" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <canvas id="sculpture" aria-hidden="true"></canvas>
 
-    <!-- ======================= PRELOADER ======================= -->
-    <div id="intro-splash" role="status" aria-label="Loading portfolio">
-        <div class="pl-curtain pl-curtain-top"></div>
-        <div class="pl-curtain pl-curtain-bottom"></div>
-
-        <div class="pl-inner">
-            <div class="pl-meta">
-                <span>Portfolio</span>
-                <span class="pl-meta-line"></span>
-                <span id="pl-status">Initializing</span>
-            </div>
-
-            <h1 class="pl-name" aria-label="Jyotirmoy Laha">
-                <span class="pl-line"><span>Jyotirmoy</span></span>
-                <span class="pl-line"><span><em>Laha</em></span></span>
+    <main id="main">
+    <div id="home-view">
+        <section id="top" class="panel hero" data-ink="#0e1416" data-accent="#d62612">
+            <h1 id="name" class="name" aria-label="Jyotirmoy Laha">
+                <span class="name-line" aria-hidden="true">JYOTIRMOY</span>
+                <span class="name-line" aria-hidden="true">LAHA</span>
             </h1>
-
-            <div class="pl-foot">
-                <div class="pl-bar"><span id="pl-bar-fill"></span></div>
-                <div class="pl-count"><span id="pl-count">000</span><small>%</small></div>
-            </div>
-        </div>
-
-        <button id="splash-skip-btn" data-action="skip-intro">Skip intro <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-    </div>
-
-    <!-- ======================= NAVIGATION ======================= -->
-    <nav class="site-nav" aria-label="Primary">
-        <div class="nav-inner">
-            <a href="#" data-action="view" data-arg="portfolio" class="nav-logo" id="logoLink" aria-label="Jyotirmoy Laha — home">
-                <span class="nav-logo-mark">JL</span>
-                <span class="nav-logo-text">Jyotirmoy Laha</span>
-            </a>
-
-            <div class="nav-center">
-                <div id="desktop-portfolio-nav" class="nav-links">
-                    <button data-action="section" data-arg="projects" class="nav-link"><sup>01</sup>Work</button>
-                    <button data-action="section" data-arg="how-i-work" class="nav-link"><sup>02</sup>Process</button>
-                    <button data-action="section" data-arg="skills" class="nav-link"><sup>03</sup>Stack</button>
-                    <button data-action="section" data-arg="github" class="nav-link"><sup>04</sup>Activity</button>
-                    <button data-action="section" data-arg="academic" class="nav-link"><sup>05</sup>Education</button>
-                    <button data-action="view" data-arg="blog" class="nav-link"><sup>06</sup>Journal</button>
-                </div>
-                <div id="desktop-blog-nav" class="nav-links hidden">
-                    <button data-action="view" data-arg="portfolio" class="nav-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>&nbsp; Portfolio</button>
-                    <span class="nav-link is-current">Journal</span>
-                </div>
-            </div>
-
-            <div class="nav-right">
-                <span class="nav-status"><span class="pulse-dot"></span>Open to work</span>
-                <button class="nav-sound" id="sound-toggle" type="button" aria-pressed="false" aria-label="Interface sound">
-                    <span></span><span></span><span></span><span></span>
-                </button>
-                <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-cta magnetic" aria-label="View my CV">
-                    <span>Résumé</span><span class="arr" aria-hidden="true">↗</span>
-                </a>
-                <button class="nav-burger" data-action="menu" aria-label="Open navigation menu" aria-expanded="false" id="menuToggleBtn">
-                    <span></span><span></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden">
-            <div id="mobile-portfolio-nav">
-                <button data-action="section" data-arg="projects" data-close-menu><sup>01</sup>Work</button>
-                <button data-action="section" data-arg="how-i-work" data-close-menu><sup>02</sup>Process</button>
-                <button data-action="section" data-arg="skills" data-close-menu><sup>03</sup>Stack</button>
-                <button data-action="section" data-arg="github" data-close-menu><sup>04</sup>Activity</button>
-                <button data-action="section" data-arg="academic" data-close-menu><sup>05</sup>Education</button>
-                <button data-action="view" data-arg="blog"><sup>06</sup>Journal</button>
-                <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener noreferrer"><sup>↗</sup>Résumé</a>
-            </div>
-            <div id="mobile-blog-nav" class="hidden">
-                <button data-action="view" data-arg="portfolio"><sup>←</sup>Portfolio</button>
-                <button class="is-current"><sup>06</sup>Journal</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ======================= PORTFOLIO VIEW ======================= -->
-    <div id="portfolio-view">
-
-        <!-- ───────── HERO ───────── -->
-        <header class="hero" id="top">
-            <canvas id="hero-field" aria-hidden="true"></canvas>
-            <div class="hero-spot" aria-hidden="true"></div>
-            <div class="hero-vignette" aria-hidden="true"></div>
-
-            <!-- HUD corners -->
-            <div class="hud hud-tl" aria-hidden="true">
-                <span>Index / 001</span>
-                <span>Portfolio — Edition <span id="hud-year"></span></span>
-            </div>
-            <div class="hud hud-tr" aria-hidden="true">
-                <span>India — IST</span>
-                <span id="hud-clock">--:--:--</span>
-            </div>
-
-            <div class="hero-inner">
-                <div class="hero-kicker" data-reveal="up">
-                    <span class="kicker-line"></span>
-                    <span>Developer &amp; BCA Student</span>
-                </div>
-
-                <h1 class="hero-title" aria-label="Jyotirmoy Laha">
-                    <span class="hero-row hero-row-1" aria-hidden="true">
-                        <span class="split" data-text="JYOTIRMOY">JYOTIRMOY</span>
-                    </span>
-                    <span class="hero-row hero-row-2" aria-hidden="true">
-                        <span class="hero-portrait" id="profileImage">
-                            <img src="images/profile.webp" alt="" class="profile-photo">
-                            <span class="crop crop-tl"></span><span class="crop crop-tr"></span>
-                            <span class="crop crop-bl"></span><span class="crop crop-br"></span>
-                        </span>
-                        <span class="split" data-text="LAHA">LAHA</span>
-                        <span class="hero-asterisk">✳</span>
-                    </span>
-                </h1>
-
-                <div class="hero-bottom">
-                    <div class="hero-role" data-reveal="up" data-delay="1">
-                        <span class="hero-role-label">Currently</span>
-                        <span class="hero-role-text">Converts <em>ideas</em> into <span id="role-scramble">code</span><span class="caret">_</span></span>
-                    </div>
-
-                    <p class="hero-bio" data-reveal="up" data-delay="2">
-                        Hey, I'm Jyotirmoy Laha — a BCA student. Beyond just writing code, my strength lies in
-                        analytical thinking. When faced with a tough situation or a complex bug, I don't panic — I
-                        break it down. I build projects to improve thinking, not just to show skills.
-                    </p>
-
-                    <div class="hero-actions" data-reveal="up" data-delay="3">
-                        <button class="btn btn-primary magnetic" data-action="section" data-arg="projects">
-                            <span>View selected work</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-                        </button>
-
-                        <div class="terminal-card" id="hero-terminal-card" role="button" tabindex="0" aria-label="Copy developer command to clipboard" data-command="npx jyotirmoy-laha">
-                            <span class="t-prompt">$</span>
-                            <span class="t-cmd">npx jyotirmoy-laha</span>
-                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                            <span class="terminal-tooltip">Copy: npx jyotirmoy-laha</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-social" data-reveal="up" data-delay="4">
-                    <a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile">GitHub</a>
-                    <a href="https://www.linkedin.com/in/jyotirmoylaha2005/" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">LinkedIn</a>
-                    <a href="mailto:jyotirmoy713128@gmail.com" aria-label="Send me an email">Email</a>
-                    <a href="https://discord.com/users/1374624129067647039" target="_blank" rel="noopener noreferrer" aria-label="Visit my Discord profile">Discord</a>
-                </div>
-            </div>
-
-        </header>
-
-        <!-- ───────── MARQUEE BAND ───────── -->
-        <div class="band" aria-hidden="true">
-            <div class="band-track">
-                <span>Python</span><i>✳</i><span class="outline">TypeScript</span><i>✳</i><span>FastAPI</span><i>✳</i><span class="outline">React</span><i>✳</i><span>Docker</span><i>✳</i><span class="outline">PostgreSQL</span><i>✳</i><span>AI / ML</span><i>✳</i><span class="outline">Kotlin</span><i>✳</i>
-                <span>Python</span><i>✳</i><span class="outline">TypeScript</span><i>✳</i><span>FastAPI</span><i>✳</i><span class="outline">React</span><i>✳</i><span>Docker</span><i>✳</i><span class="outline">PostgreSQL</span><i>✳</i><span>AI / ML</span><i>✳</i><span class="outline">Kotlin</span><i>✳</i>
-            </div>
-        </div>
-
-        <!-- ───────── 01 · WORK ───────── -->
-        <section id="projects" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <div class="section-index" data-reveal="up"><span>(01)</span> Selected Work</div>
-                    <h2 class="section-title" data-reveal="mask">Things I've<br><em>built &amp; shipped.</em></h2>
-                    <p class="section-lede" data-reveal="up" data-delay="1">A curated selection of my work — from AI tooling to real-time apps. Each one started as a problem worth thinking through.</p>
-                </div>
-
-                <!-- Thumbnails only; the full write-up for each lives in a <template> below
-                     and opens in #work-detail. works-gl.js draws the images on a WebGL canvas
-                     that tracks these cards; the <img> tags stay as the no-WebGL fallback. -->
-                <div class="pgrid" id="pgrid">
-
-                    <a class="pcard" href="#work/phatak-live" data-slug="phatak-live" data-tone="#08101f" aria-label="Phatak Live — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/phatak-live.webp" alt="Phatak Live preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">01</span><span class="pcard-cat">Android · Kotlin</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">Phatak Live</span></h3>
-                        </div>
-                    </a>
-
-                    <a class="pcard" href="#work/portfolio" data-slug="portfolio" data-tone="#0e0d10" aria-label="Portfolio Website — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/portfolio.webp" alt="Portfolio Website preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">02</span><span class="pcard-cat">Web · Personal</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">Portfolio Website</span></h3>
-                        </div>
-                    </a>
-
-                    <a class="pcard" href="#work/skycast" data-slug="skycast" data-tone="#070b12" aria-label="J.SkyCast — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/skycast.webp" alt="J.SkyCast preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">03</span><span class="pcard-cat">Web · API</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">J.SkyCast</span></h3>
-                        </div>
-                    </a>
-
-                    <a class="pcard" href="#work/resume-analyzer" data-slug="resume-analyzer" data-tone="#110e21" aria-label="AI Resume Analyzer — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/resume-analyzer.webp" alt="AI Resume Analyzer preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">04</span><span class="pcard-cat">AI · Full-stack</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">AI Resume Analyzer</span></h3>
-                        </div>
-                    </a>
-
-                    <a class="pcard" href="#work/mess-manager" data-slug="mess-manager" data-tone="#0c1222" aria-label="Mess Manager — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/mess-maneger.webp" alt="Mess Manager preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">05</span><span class="pcard-cat">Web · Realtime</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">Mess Manager</span></h3>
-                        </div>
-                    </a>
-
-                    <a class="pcard" href="#work/studyverse" data-slug="studyverse" data-tone="#0e0b12" aria-label="StudyVerse — open project details">
-                        <div class="pcard-media" data-cursor="Open">
-                            <img src="images/studyversee.webp" alt="StudyVerse preview" loading="lazy" decoding="async">
-                            <span class="pcard-corner pcard-corner-tl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-tr" aria-hidden="true"></span>
-                            <span class="pcard-corner pcard-corner-bl" aria-hidden="true"></span><span class="pcard-corner pcard-corner-br" aria-hidden="true"></span>
-                        </div>
-                        <div class="pcard-foot">
-                            <div class="pcard-line"><span class="pcard-num">06</span><span class="pcard-cat">Web · Realtime</span></div>
-                            <h3 class="pcard-title"><span class="pcard-arrow" aria-hidden="true">→</span><span class="pcard-title-text">StudyVerse</span></h3>
-                        </div>
-                    </a>
-
-                </div>
-
-                <!-- Project write-ups, cloned into #work-detail when a card opens -->
-                <template id="work-tpl-phatak-live">
-                    <p class="wd-desc">Android app that tells you whether a <strong>railway level crossing is open, closing soon or closed</strong>, when it reopens, and the train behind it, for any rail gate in India. Gate status is worked out from train movements: the gate is placed on the track between stations, each train's time is interpolated by distance, and live departures apply real delays. English, Hindi and Bengali, no ads, no tracking.</p>
-                    <ul class="work-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Android</li><li>Live rail data</li></ul>
-                    <div class="wd-links">
-                        <a href="https://github.com/JyotirmoyLaha/phatak-live/releases/latest" target="_blank" rel="noopener noreferrer" class="work-link primary">Download APK <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/phatak-live" target="_blank" rel="noopener noreferrer" class="work-link">Source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-
-                <template id="work-tpl-portfolio">
-                    <p class="wd-desc">Personal portfolio featuring <strong>dark mode, smooth-scroll animations</strong>, a custom blog engine, and a splash screen — built from scratch with clean, modular code.</p>
-                    <ul class="work-tags"><li>HTML5</li><li>Tailwind</li><li>JavaScript</li></ul>
-                    <div class="wd-links">
-                        <a href="https://jyotirmoy-portfolio.onrender.com/" target="_blank" rel="noopener noreferrer" class="work-link primary">Live site <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/j.portfolio" target="_blank" rel="noopener noreferrer" class="work-link">Source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-
-                <template id="work-tpl-skycast">
-                    <p class="wd-desc">Weather dashboard using the <strong>OpenWeatherMap API</strong> for real-time city-based forecasts with dynamic condition icons and a fully responsive layout.</p>
-                    <ul class="work-tags"><li>JavaScript</li><li>API</li><li>Tailwind</li></ul>
-                    <div class="wd-links">
-                        <a href="https://j-weather.onrender.com" target="_blank" rel="noopener noreferrer" class="work-link primary">Live site <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/j.weather" target="_blank" rel="noopener noreferrer" class="work-link">Source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-
-                <template id="work-tpl-resume-analyzer">
-                    <p class="wd-desc">Full-stack app that uses <strong>NLP to parse resumes</strong>, extract key skills, and score them against target job descriptions — with an HTML/CSS/JS frontend and FastAPI backend.</p>
-                    <ul class="work-tags"><li>Python</li><li>FastAPI</li><li>NLP</li></ul>
-                    <div class="wd-links">
-                        <a href="https://ai-resume-analyzer-hhhb.onrender.com/" target="_blank" rel="noopener noreferrer" class="work-link primary">Live site <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/ai_resume_analyzer_frontend" target="_blank" rel="noopener noreferrer" class="work-link">Frontend <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                        <a href="https://github.com/JyotirmoyLaha/ai-resume-analyzer-backend" target="_blank" rel="noopener noreferrer" class="work-link">Backend <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-
-                <template id="work-tpl-mess-manager">
-                    <p class="wd-desc">Hostel mess expense tracker with <strong>Firebase Realtime DB, Google Auth</strong>, and on-demand PDF report generation — simplifies group expense splitting.</p>
-                    <ul class="work-tags"><li>JavaScript</li><li>Firebase</li><li>Tailwind</li></ul>
-                    <div class="wd-links">
-                        <a href="https://mess-maneger.onrender.com/" target="_blank" rel="noopener noreferrer" class="work-link primary">Live site <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/mess-maneger" target="_blank" rel="noopener noreferrer" class="work-link">Source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-
-                <template id="work-tpl-studyverse">
-                    <p class="wd-desc">Zen-inspired personal journal with <strong>Google SSO and real-time sync</strong> via Firebase — clean cherry blossom UI designed for a distraction-free writing experience.</p>
-                    <ul class="work-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li></ul>
-                    <div class="wd-links">
-                        <a href="https://studyverse-vlzh.onrender.com/" target="_blank" rel="noopener noreferrer" class="work-link primary">Live site <span class="arr" aria-hidden="true">↗</span></a>
-                        <a href="https://github.com/JyotirmoyLaha/studyverse" target="_blank" rel="noopener noreferrer" class="work-link">Source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    </div>
-                </template>
-            </div>
-        </section>
-
-        <!-- ───────── 02 · PROCESS ───────── -->
-        <section id="how-i-work" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <div class="section-index" data-reveal="up"><span>(02)</span> Methodology</div>
-                    <h2 class="section-title" data-reveal="mask">I think like an <em>engineer,</em><br>not just a coder.</h2>
-                </div>
-
-                <ol class="process">
-                    <li class="step" data-reveal="up">
-                        <span class="step-num">01</span>
-                        <i class="fa-solid fa-magnifying-glass step-icon" aria-hidden="true"></i>
-                        <h4>Understand</h4>
-                        <p>Define the problem clearly</p>
-                    </li>
-                    <li class="step" data-reveal="up" data-delay="1">
-                        <span class="step-num">02</span>
-                        <i class="fa-solid fa-compass-drafting step-icon" aria-hidden="true"></i>
-                        <h4>Design</h4>
-                        <p>Plan the architecture</p>
-                    </li>
-                    <li class="step" data-reveal="up" data-delay="2">
-                        <span class="step-num">03</span>
-                        <i class="fa-solid fa-code step-icon" aria-hidden="true"></i>
-                        <h4>Build</h4>
-                        <p>Write clean, modular code</p>
-                    </li>
-                    <li class="step" data-reveal="up" data-delay="3">
-                        <span class="step-num">04</span>
-                        <i class="fa-solid fa-flask step-icon" aria-hidden="true"></i>
-                        <h4>Test</h4>
-                        <p>Break it before users do</p>
-                    </li>
-                    <li class="step" data-reveal="up" data-delay="4">
-                        <span class="step-num">05</span>
-                        <i class="fa-solid fa-rocket step-icon" aria-hidden="true"></i>
-                        <h4>Ship</h4>
-                        <p>Deploy with confidence</p>
-                    </li>
-                    <li class="step" data-reveal="up" data-delay="5">
-                        <span class="step-num">06</span>
-                        <i class="fa-solid fa-arrows-rotate step-icon" aria-hidden="true"></i>
-                        <h4>Iterate</h4>
-                        <p>Learn and improve</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ───────── 03 · STACK ───────── -->
-        <section id="skills" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <div class="section-index" data-reveal="up"><span>(03)</span> Tech Stack</div>
-                    <h2 class="section-title" data-reveal="mask">Tools I ship with<br><em>every day.</em></h2>
-                    <p class="section-lede" data-reveal="up" data-delay="1">The stack behind my recent builds — from Android and React to FastAPI services, AI pipelines and Docker.</p>
-                </div>
-
-                <div class="stack">
-                    <div class="stack-col" data-reveal="up">
-                        <div class="stack-head"><span>A</span><h3>Frontend</h3><small>10 tools</small></div>
-                        <ul class="stack-list">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">HTML5</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">CSS3</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React</li>
-                            <li><img src="https://cdn.simpleicons.org/nextdotjs/ffffff" alt="" loading="lazy">Next.js</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="" loading="lazy">Vite</li>
-                            <li><img src="https://cdn.simpleicons.org/reactquery/FF4154" alt="" loading="lazy">TanStack Query</li>
-                            <li><img src="https://cdn.simpleicons.org/threedotjs/ffffff" alt="" loading="lazy">Three.js</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-col" data-reveal="up" data-delay="1">
-                        <div class="stack-head"><span>B</span><h3>Mobile</h3><small>6 tools</small></div>
-                        <ul class="stack-list">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" alt="" loading="lazy">Kotlin</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg" alt="" loading="lazy">Jetpack Compose</li>
-                            <li><img src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="" loading="lazy">Kotlin Multiplatform</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
-                            <li><img src="https://cdn.simpleicons.org/expo/ffffff" alt="" loading="lazy">Expo</li>
-                            <li><img src="https://cdn.simpleicons.org/webrtc/ffffff" alt="" loading="lazy">WebRTC</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-col" data-reveal="up" data-delay="2">
-                        <div class="stack-head"><span>C</span><h3>Backend &amp; Data</h3><small>13 tools</small></div>
-                        <ul class="stack-list">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" loading="lazy">FastAPI</li>
-                            <li><img src="https://cdn.simpleicons.org/flask/ffffff" alt="" loading="lazy">Flask</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
-                            <li><img src="https://cdn.simpleicons.org/express/ffffff" alt="" loading="lazy">Express</li>
-                            <li><img src="https://cdn.simpleicons.org/go/00ADD8" alt="" loading="lazy">Go</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" loading="lazy">Redis</li>
-                            <li><img src="https://cdn.simpleicons.org/celery/37814A" alt="" loading="lazy">Celery</li>
-                            <li><img src="https://cdn.simpleicons.org/sqlalchemy/D7191C" alt="" loading="lazy">SQLAlchemy</li>
-                            <li><i class="fa-solid fa-flask" aria-hidden="true"></i>Alembic</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="" loading="lazy">Firebase</li>
-                            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Open Quantum Safe</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-col" data-reveal="up" data-delay="3">
-                        <div class="stack-head"><span>D</span><h3>AI / ML</h3><small>6 tools</small></div>
-                        <ul class="stack-list">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" loading="lazy">PyTorch</li>
-                            <li><img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" loading="lazy">Hugging Face</li>
-                            <li><i class="fa-solid fa-wave-square" aria-hidden="true"></i>Whisper</li>
-                            <li><img src="https://cdn.simpleicons.org/onnx/ffffff" alt="" loading="lazy">ONNX Runtime</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" alt="" loading="lazy">OpenCV</li>
-                            <li><i class="fa-solid fa-microchip" aria-hidden="true"></i>vLLM</li>
-                        </ul>
-                    </div>
-
-                    <div class="stack-col" data-reveal="up" data-delay="4">
-                        <div class="stack-head"><span>E</span><h3>Tools &amp; DevOps</h3><small>11 tools</small></div>
-                        <ul class="stack-list">
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
-                            <li><img src="https://cdn.simpleicons.org/github/ffffff" alt="" loading="lazy">GitHub</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="" loading="lazy">Playwright</li>
-                            <li><img src="https://cdn.simpleicons.org/puppeteer/40B5A4" alt="" loading="lazy">Puppeteer</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-original.svg" alt="" loading="lazy">Pytest</li>
-                            <li><img src="https://cdn.simpleicons.org/vitest/6E9F18" alt="" loading="lazy">Vitest</li>
-                            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</li>
-                            <li><img src="https://cdn.simpleicons.org/render/ffffff" alt="" loading="lazy">Render</li>
-                            <li><img src="https://cdn.simpleicons.org/vercel/ffffff" alt="" loading="lazy">Vercel</li>
-                            <li><img src="https://cdn.simpleicons.org/netlify/00C7B7" alt="" loading="lazy">Netlify</li>
-                        </ul>
-                    </div>
+            <div class="stage hero-stage" aria-hidden="true" data-shape="voice" data-pitch="0.25"></div>
+            <div class="hero-foot">
+                <p class="hero-line">I build Android apps, real&#8209;time systems and audio AI.</p>
+                <a class="button" href="#work">See the work</a>
+                <div class="hero-mic">
+                    <button id="mic" class="button line" type="button" aria-pressed="false">Talk to it</button>
+                    <p id="mic-note" role="status">The sphere moves with your voice. Nothing is recorded.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ───────── 04 · ACTIVITY ───────── -->
-        <section id="github" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <div class="section-index" data-reveal="up"><span>(04)</span> Open Source</div>
-                    <h2 class="section-title" data-reveal="mask">Commit after<br><em>commit.</em></h2>
-                </div>
-
-                <div class="stats" data-reveal="up">
-                    <div class="stat">
-                        <span class="stat-label">Total contributions</span>
-                        <span class="stat-value" id="streak-total-contribs">--</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">Current streak</span>
-                        <span class="stat-value accent" id="streak-current">-- days</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">Longest streak</span>
-                        <span class="stat-value" id="streak-longest">-- days</span>
-                    </div>
-                </div>
-
-                <div class="contrib-graph-wrapper" data-reveal="up" data-delay="1">
-                    <div class="contrib-graph-header">
-                        <span class="contrib-count-text" id="contrib-count-text">Loading contributions...</span>
-                        <div class="contrib-year-selector" id="contrib-year-selector"></div>
-                    </div>
-                    <div class="contrib-graph-body" id="contrib-graph-body" data-lenis-prevent>
-                        <div class="contrib-loading">Loading...</div>
-                    </div>
-                    <div class="contrib-graph-footer">
-                        <span class="contrib-legend-label">Less</span>
-                        <span class="contrib-day" data-level="0"></span>
-                        <span class="contrib-day" data-level="1"></span>
-                        <span class="contrib-day" data-level="2"></span>
-                        <span class="contrib-day" data-level="3"></span>
-                        <span class="contrib-day" data-level="4"></span>
-                        <span class="contrib-legend-label">More</span>
-                    </div>
-                </div>
+        <section id="about" class="panel about" data-ink="#0e1416" data-accent="#d62612">
+            <img class="portrait" src="images/profile.webp" width="500" height="624" alt="Jyotirmoy Laha looking to one side against a blue sky">
+            <div class="about-text">
+                <h2 class="statement">Hi, I’m Jyotirmoy. I’m a developer from West Bengal.</h2>
+                <p>I’m in my third year of BCA and I like building apps.</p>
             </div>
         </section>
 
-        <!-- ───────── 05 · EDUCATION ───────── -->
-        <section id="academic" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <div class="section-index" data-reveal="up"><span>(05)</span> Education</div>
-                    <h2 class="section-title" data-reveal="mask">Still learning.<br><em>Always.</em></h2>
+        <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title" class="visually-hidden">Work</h2>
+        <article id="ambulance" class="panel chapter red" data-ink="#ffffff" data-accent="#ffd23f">
+            <h3 class="chapter-title">Ambulance</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">An app for booking ambulances.</p>
+                    <p>One Android app for patients and drivers. The server offers each booking to the ambulance that can reach the pickup soonest by road, and widens the search if nobody answers. Patients and drivers can call each other inside the app without sharing phone numbers.</p>
+                    <dl class="facts"><div><dt>for a driver to answer before the next one is asked</dt><dd>20 s</dd></div><div><dt>widest search around the pickup</dt><dd>80 km</dd></div><div><dt>in the pickup code that starts the trip</dt><dd>4 digits</dd></div></dl>
+                    <p class="built"><strong>Built with</strong> React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC and React.</p>
+                    
                 </div>
-
-                <div class="edu" data-reveal="up">
-                    <div class="edu-side">
-                        <span class="edu-status"><span class="pulse-dot"></span>In progress</span>
-                        <span class="edu-year">3rd Year</span>
-                    </div>
-                    <div class="edu-main">
-                        <h3>Bachelor of Computer Applications <span>(BCA)</span></h3>
-                        <p class="edu-school">Dr. B.C. Roy Academy of Professional Courses</p>
-                        <p class="edu-desc">Specializing in AI/ML technologies and modern web development — building intelligent applications and mastering cutting-edge tools.</p>
-                        <ul class="work-tags"><li>AI / ML</li><li>Web Tech</li></ul>
-                    </div>
-                </div>
+                <div class="stage" aria-hidden="true" data-shape="ambulance" data-yaw="-0.6" data-pitch="0.2" data-zoom="0.8"></div>
             </div>
+        </article>
+
+        <article id="smart-dialer" class="panel chapter green flip" data-ink="#d9fbe6" data-accent="#ff8a5c">
+            <h3 class="chapter-title">Smart Dialer</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">A calling app that can check for deepfake voices.</p>
+                    <p>Calls travel over the internet, directly between two phones. While you talk, a model on your phone checks the other person’s voice and marks it as genuine, AI-generated or edited. The voice check runs entirely on the device, so no audio is sent anywhere for it.</p>
+                    <dl class="facts"><div><dt>genuine, AI-generated or edited</dt><dd>3 verdicts</dd></div><div><dt>checked during the call, with a timeline to replay after</dt><dd>Live</dd></div></dl>
+                    <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose, WebRTC, ONNX Runtime, PyTorch, FastAPI, PostgreSQL and Firebase.</p>
+                    
+                </div>
+                <div class="stage" aria-hidden="true" data-shape="handset" data-yaw="0.45" data-pitch="0.1" data-zoom="0.88"></div>
+            </div>
+        </article>
+
+        <article id="audio-insight" class="panel chapter blue" data-ink="#c8d3ff" data-accent="#ffffff">
+            <h3 class="chapter-title">Audio Insight</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">A tool for speech and audio analysis.</p>
+                    <p>It cleans up the sound, works out who is speaking and writes a timed transcript in Hindi, Bengali or English. Each speaker gets their own timeline of speech, silence and tone of voice.</p>
+                    <dl class="facts"><div><dt>detected sentence by sentence</dt><dd>3 languages</dd></div><div><dt>transcript and timeline</dt><dd>Per speaker</dd></div></dl>
+                    <p class="built"><strong>Built with</strong> Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript and Docker.</p>
+                    
+                </div>
+                <div class="stage" aria-hidden="true" data-shape="spectrum" data-yaw="-0.35" data-pitch="0.5" data-zoom="0.88"></div>
+            </div>
+        </article>
+
+        <article id="social-pulse" class="panel chapter plum flip" data-ink="#ffc4e6" data-accent="#ffb02e">
+            <h3 class="chapter-title">Social Pulse</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">A dashboard for social media trends.</p>
+                    <p>You pick the topics you care about and it brings the public posts about them into one place. It groups similar posts together, shows the overall mood and can send an email when something picks up. I worked on this as part of a team.</p>
+                    <p class="built"><strong>Built with</strong> React, TypeScript, Node.js, Express, Python, FastAPI and PostgreSQL.</p>
+                </div>
+                <div class="stage" aria-hidden="true" data-shape="network" data-yaw="0.3" data-pitch="0.15" data-zoom="0.95"></div>
+            </div>
+        </article>
+
+        <article id="phatak-live" class="panel chapter yellow" data-ink="#0e1416" data-accent="#c4200d">
+            <h3 class="chapter-title">Phatak Live</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">Check if a rail gate is open or closed.</p>
+                    <p>Tells you whether a railway level crossing in India is open, closing soon or closed, when it will reopen, and which train is behind it. The times come from train movements and are corrected for live delays. Free, with no ads, in English, Hindi and Bengali.</p>
+                    
+                    <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose and live rail data.</p>
+                    <p class="links"><a href="https://github.com/JyotirmoyLaha/phatak-live/releases/latest" target="_blank" rel="noopener noreferrer">Download the app</a><a href="https://github.com/JyotirmoyLaha/phatak-live" target="_blank" rel="noopener noreferrer">View the code</a></p>
+                </div>
+                <div class="stage" aria-hidden="true" data-shape="crossing" data-yaw="-0.42" data-pitch="0.42" data-zoom="0.78"></div>
+            </div>
+        </article>
+
+        <article id="skycast" class="panel chapter sky flip" data-ink="#12385c" data-accent="#c4200d">
+            <h3 class="chapter-title">SkyCast</h3>
+            <div class="chapter-body">
+                <div class="chapter-text">
+                    <p class="chapter-line">A simple weather app.</p>
+                    <p>Search a city or use your location to see the forecast, air quality, wind, humidity and sunrise times on one screen.</p>
+                    
+                    <p class="built"><strong>Built with</strong> JavaScript and a weather API.</p>
+                    <p class="links"><a href="https://j-weather.onrender.com" target="_blank" rel="noopener noreferrer">Open SkyCast</a><a href="https://github.com/JyotirmoyLaha/j.weather" target="_blank" rel="noopener noreferrer">View the code</a></p>
+                </div>
+                <div class="stage" aria-hidden="true" data-shape="weather" data-yaw="-0.3" data-pitch="0.08" data-zoom="0.95"></div>
+            </div>
+        </article>
+
         </section>
 
-        <!-- ───────── 06 · JOURNAL ───────── -->
-        <section id="blog-marquee" class="section section-flush">
-            <div class="container">
-                <div class="section-head section-head-row">
-                    <div>
-                        <div class="section-index" data-reveal="up"><span>(06)</span> Journal</div>
-                        <h2 class="section-title" data-reveal="mask">Notes from<br><em>the trenches.</em></h2>
-                    </div>
-                    <a href="#" data-action="view" data-arg="blog" class="btn btn-ghost magnetic" data-reveal="up">
-                        <span>Read all entries</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
+        <section id="experience" class="panel experience" data-ink="#0e1416" data-accent="#d62612">
+            <h2>Experience</h2>
+            <article>
+                <p class="when">Aug 2026 to present</p>
+                <div>
+                    <h3>Research and Development Intern</h3>
+                    <p class="where">Ramakrishna Mission Vidyamandira, Belur Math, Howrah<br>Department of Computer Science and Electronics</p>
+                    <p>A research internship in the college’s R&amp;D Cell. I help with active research projects and experiments, review literature, collect and analyse data, and document the results with the faculty and research team.</p>
                 </div>
-            </div>
-
-            <div class="blog-marquee-wrapper" data-reveal="up">
-                <div class="blog-marquee-track" id="blog-marquee-track"></div>
-            </div>
-        </section>
-
-        <!-- ───────── CONTACT / CTA ───────── -->
-        <section id="cta-section" class="cta">
-            <div class="cta-glow" aria-hidden="true"></div>
-            <div class="container">
-                <div class="section-index" data-reveal="up"><span>(07)</span> Let's Collaborate</div>
-                <h2 class="cta-title" data-reveal="mask">
-                    Ready to build<br>something <em>great?</em>
-                </h2>
-
-                <div class="cta-grid">
-                    <p class="cta-copy" data-reveal="up">
-                        I bring analytical thinking, clean code, and a builder's mindset to every project.
-                        Whether it's a full-stack web app, an AI-powered tool, or a creative interface —
-                        <strong>I ship things that work.</strong>
-                    </p>
-
-                    <div class="cta-actions" data-reveal="up" data-delay="1">
-                        <a href="mailto:jyotirmoy713128@gmail.com" class="cta-mail" id="cta-lets-talk">
-                            <span class="cta-mail-label">Write to me</span>
-                            <span class="cta-mail-addr">jyotirmoy713128@gmail.com <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
-                        <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic" id="cta-view-resume">
-                            <span>View résumé</span><span class="arr" aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="cta-stats" data-reveal="up">
-                    <div><span class="cta-stat-number" data-count="6">0</span><sup>+</sup><span class="cta-stat-label">Projects shipped</span></div>
-                    <div><span class="cta-stat-number" data-count="40">0</span><sup>+</sup><span class="cta-stat-label">Technologies</span></div>
-                    <div><span class="cta-stat-number">∞</span><span class="cta-stat-label">Curiosity</span></div>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- ======================= PROJECT DETAIL ======================= -->
-    <!-- Filled from the card + its <template> by works-gl.js -->
-    <div id="work-detail" class="wd" role="dialog" aria-modal="true" aria-labelledby="wd-title" hidden data-lenis-prevent>
-        <div class="wd-bar">
-            <span class="wd-count"><span id="wd-count-now">01</span> / <span id="wd-count-total">06</span></span>
-            <button class="wd-close" type="button" data-wd-close>Close <span aria-hidden="true">✕</span></button>
-        </div>
-
-        <div class="container">
-            <header class="wd-head">
-                <div class="section-index wd-anim"><span id="wd-num">(01)</span> <span id="wd-cat"></span></div>
-                <h2 class="wd-title" id="wd-title"></h2>
-            </header>
-
-            <figure class="wd-hero">
-                <img id="wd-img" alt="">
-            </figure>
-
-            <div class="wd-body">
-                <span class="wd-label wd-anim">Overview</span>
-                <div class="wd-content wd-anim" id="wd-content"></div>
-            </div>
-        </div>
-
-        <button class="wd-next" type="button" data-wd-next>
-            <span class="container wd-next-inner">
-                <span class="wd-label" id="wd-next-label">Next project</span>
-                <span class="wd-next-title"><span id="wd-next-title"></span> <span class="arr" id="wd-next-arrow" aria-hidden="true">→</span></span>
-            </span>
-        </button>
-    </div>
-
-    <!-- ======================= VIEW TRANSITION ======================= -->
-    <div id="page-wipe" class="pw" aria-hidden="true">
-        <div class="pw-panel pw-top"></div>
-        <div class="pw-panel pw-bottom"></div>
-        <div class="pw-label">
-            <span class="pw-kicker">Now entering</span>
-            <span class="pw-title"><span id="pw-title">Journal</span></span>
-        </div>
-    </div>
-
-    <!-- ======================= BLOG VIEW ======================= -->
-    <div id="blog-view" class="view-hidden">
-        <main class="journal">
-
-            <div id="blog-list" class="container">
-                <div class="section-head">
-                    <div class="section-index"><span>(06)</span> Journal</div>
-                    <h1 class="section-title">Thoughts, mistakes<br>&amp; <em>lessons learned.</em></h1>
-                    <p class="section-lede">A deep dive into my coding journey, the mistakes I've made, and the lessons I've learned along the way.</p>
-                </div>
-                <div id="posts-grid" class="posts-grid"></div>
-            </div>
-
-            <article id="blog-detail" class="hidden">
-                <div class="detail-bar">
-                    <button data-action="show-list" class="detail-back">
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to journal
-                    </button>
-                    <span class="detail-tag">Reading</span>
-                </div>
-                <div class="detail-body">
-                    <span id="detail-date" class="detail-date"></span>
-                    <h1 id="detail-title" class="detail-title"></h1>
-                    <div id="detail-content" class="prose"></div>
-                </div>
-                <div class="detail-end">— End of entry —</div>
             </article>
+        </section>
 
-        </main>
+        <section id="education" class="panel experience" data-ink="#0e1416" data-accent="#d62612">
+            <h2>Education</h2>
+            <article>
+                <p class="when">2024 to present</p>
+                <div>
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p class="where">Dr. B.C. Roy Academy of Professional Courses, Durgapur</p>
+                    <p>Third year, focused on AI, machine learning and web development.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="stack" class="panel stack" data-ink="#0e1416" data-accent="#d62612">
+            <h2>Stack</h2>
+            <dl>
+                <div><dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind, Vite, TanStack Query, Three.js</dd></div>
+                <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, Kotlin Multiplatform, React Native, Expo, WebRTC</dd></div>
+                <div><dt>Backend and data</dt><dd>Python, FastAPI, Flask, Node.js, Express, Go, PostgreSQL, Redis, Celery, SQLAlchemy, Alembic, Firebase, Open Quantum Safe</dd></div>
+                <div><dt>AI and ML</dt><dd>PyTorch, Hugging Face, Whisper, ONNX Runtime, OpenCV, vLLM</dd></div>
+                <div><dt>Tools and hosting</dt><dd>Docker, Git, GitHub, Playwright, Puppeteer, Pytest, Vitest, Postman, Render, Vercel, Netlify</dd></div>
+                </dl>
+            <div class="activity">
+                <div id="graph" class="graph" role="img" aria-label="GitHub contributions" tabindex="0"></div>
+                <p><a id="graph-total" href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub contributions</a></p>
+            </div>
+        </section>
+
+        <section id="journal" class="panel journal" data-ink="#0e1416" data-accent="#d62612">
+            <h2>Journal</h2>
+            <ul id="home-posts" class="rows"></ul>
+            <a class="button line" href="#blog">Read all entries</a>
+        </section>
+
+        <section id="contact" class="panel contact" data-ink="#e1e6e8" data-accent="#ff4a30">
+            <div class="contact-main">
+                <h2>Let’s build something.</h2>
+                <a class="mail" href="mailto:jyotirmoy713128@gmail.com">jyotirmoy713128@gmail.com</a>
+            </div>
+            <div class="stage" aria-hidden="true" data-shape="at" data-yaw="-0.3" data-zoom="0.95"></div>
+            <footer>
+                <a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/jyotirmoylaha2005/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://discord.com/users/1374624129067647039" target="_blank" rel="noopener noreferrer">Discord</a>
+                <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+                <button id="copy" type="button" data-state="Copy"><code>npx jyotirmoy-laha</code></button>
+            </footer>
+        </section>
     </div>
 
-    <!-- ======================= FOOTER ======================= -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-col">
-                    <span class="footer-label">Elsewhere</span>
-                    <a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/jyotirmoylaha2005/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://discord.com/users/1374624129067647039" target="_blank" rel="noopener noreferrer">Discord</a>
-                    <a href="mailto:jyotirmoy713128@gmail.com">Email</a>
-                </div>
-                <div class="footer-col">
-                    <span class="footer-label">Local time</span>
-                    <span class="footer-clock" id="footer-clock">--:--</span>
-                </div>
-                <div class="footer-col footer-col-end">
-                    <button class="back-top magnetic" data-action="top" aria-label="Back to top">
-                        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="footer-giant" aria-hidden="true">JYOTIRMOY</div>
-            <div class="footer-bottom">
-                <span>© <span id="footer-year"></span> Jyotirmoy Laha</span>
-                <span>Designed &amp; built by hand</span>
-            </div>
-        </div>
-    </footer>
+    <section id="blog-list" class="panel reading" data-ink="#0e1416" data-accent="#d62612" hidden>
+        <a class="back" href="#journal">Back to home</a>
+        <h1>Journal</h1>
+        <ul id="all-posts" class="rows"></ul>
+    </section>
 
+    <article id="blog-detail" class="panel reading" data-ink="#0e1416" data-accent="#d62612" hidden>
+        <a class="back" href="#blog">All entries</a>
+        <h1 id="detail-title"></h1>
+        <p id="detail-date" class="where"></p>
+        <div id="detail-content" class="prose"></div>
+    </article>
+    </main>
 </body>
-
 </html>

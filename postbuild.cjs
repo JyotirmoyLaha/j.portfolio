@@ -46,8 +46,7 @@ if (!fs.existsSync(distDir)) {
 // 2. Copy root static files
 const staticFiles = [
   'script.js',
-  'works-gl.js',
-  'site-fx.js',
+  'sculpture.js',
   'styles.css',
   'blog-posts.js',
   'Jyotirmoy_Laha_Resume.pdf'
