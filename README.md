@@ -30,7 +30,6 @@ Plain HTML, CSS and JavaScript, with no framework or animation library.
 | `sculpture.js` | The WebGL particles. Add `data-shape` to an element to give them a place to form, and `data-ink` to a panel to set their colour there |
 | `script.js` | Hero letters, microphone, navigation, journal, contribution graph |
 | `blog-posts.js` | Journal entries, shown at `#blog` and `#blog/:id` |
-| `portfolio-chatbot/` | Chat widget and its FastAPI + Groq backend |
 | `resume/resume.html` | Source of the résumé PDF. Edit it, then print to PDF (A4, no margins) as `Jyotirmoy_Laha_Resume.pdf` |
 | `cli-card/` | The `npx jyotirmoy-laha` terminal card |
 
@@ -56,36 +55,6 @@ npm run build        # tsc → vite build → postbuild.cjs copies static assets
 </details>
 
 <details>
-<summary><b>Chatbot backend</b></summary>
-<br/>
-
-```bash
-cd portfolio-chatbot/backend
-python -m venv .venv
-.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Create `portfolio-chatbot/backend/.env` (see `.env.example`):
-
-```env
-GROQ_API_KEY=your_groq_api_key
-PORTFOLIO_URL=http://localhost:5173
-ALLOWED_ORIGIN=http://localhost:5173
-# optional — defaults to openai/gpt-oss-120b
-GROQ_MODEL=openai/gpt-oss-120b
-```
-
-```bash
-uvicorn main:app --reload --port 8000
-```
-
-> [!IMPORTANT]
-> Get a free key at [console.groq.com](https://console.groq.com). The API allows 20 requests per hour per visitor and 300 per hour in total (`GLOBAL_RATE_LIMIT`).
-
-</details>
-
-<details>
 <summary><b>CLI card</b></summary>
 <br/>
 
@@ -99,8 +68,7 @@ node bin/index.js     # or: npm link && jyotirmoy-laha
 ## Security
 
 - The Content-Security-Policy in `index.html` allows no inline scripts and only the hosts the page uses
-- Journal entries and chatbot replies are HTML-escaped; chatbot links only allow `http(s):` and `mailto:`
-- The chatbot API caps request size, limits requests per visitor and overall, and treats page text as untrusted data
+- Journal entries are HTML-escaped before they are shown
 
 > [!IMPORTANT]
 > Two protections only work as real HTTP response headers, not `<meta>` tags. On Render: **Static Site → Settings → Headers**, path `/*`:
