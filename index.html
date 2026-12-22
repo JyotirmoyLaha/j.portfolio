@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jyotirmoy Laha | Developer</title>
     <meta name="description" content="Jyotirmoy Laha builds Android apps, real-time systems and audio AI. BCA student in Durgapur and R&amp;D intern at Ramakrishna Mission Vidyamandira.">
-    <meta name="theme-color" content="#e1e6e8">
+    <meta name="theme-color" content="#e4eaf6">
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Jyotirmoy Laha | Developer">
     <meta property="og:description" content="Android apps, real-time systems and audio AI.">
@@ -33,9 +33,10 @@
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
 
+    <script src="boot.js"></script>
     <script src="blog-posts.js" defer></script>
     <script src="script.js" defer></script>
-    <script src="sculpture.js" defer></script>
+    <script src="scene/main.js" type="module"></script>
 </head>
 
 <body>
@@ -55,35 +56,32 @@
         </nav>
     </header>
 
-    <!-- Opening: a sound wave becomes the name, then the panel lifts and it becomes the hero sphere -->
-    <div id="splash" class="splash" data-ink="#e1e6e8" data-accent="#ff4a30">
-        <div class="splash-stage" data-shape="wave" data-fit="width" aria-hidden="true"></div>
-        <div class="splash-stage" data-shape="name" data-fit="width" data-zoom="0.88" aria-hidden="true"></div>
-        <button type="button">Skip</button>
-    </div>
-
-    <canvas id="sculpture" aria-hidden="true"></canvas>
+    <!-- One 3D studio behind the whole page. Each data-stage element is a place for an object -->
+    <canvas id="studio" aria-hidden="true"></canvas>
 
     <main id="main">
     <div id="home-view">
-        <section id="top" class="panel hero" data-ink="#0e1416" data-accent="#d62612">
-            <h1 id="name" class="name" aria-label="Jyotirmoy Laha">
+        <section id="top" class="panel hero">
+            <h1 id="name" class="name" aria-label="Jyotirmoy Laha" data-stage="name">
                 <span class="name-line" aria-hidden="true">JYOTIRMOY</span>
                 <span class="name-line" aria-hidden="true">LAHA</span>
             </h1>
-            <div class="stage hero-stage" aria-hidden="true" data-shape="voice" data-pitch="0.25"></div>
+            <div class="stage hero-stage" aria-hidden="true" data-stage="voice" data-pitch="0.12" data-zoom="0.92"></div>
             <div class="hero-foot">
                 <p class="hero-line">I build Android apps, real&#8209;time systems and audio AI.</p>
-                <a class="button" href="#work">See the work</a>
-                <div class="hero-mic">
+                <div class="actions">
+                    <a class="button" href="#work">See the work</a>
                     <button id="mic" class="button line" type="button" aria-pressed="false">Talk to it</button>
-                    <p id="mic-note" role="status">The sphere moves with your voice. Nothing is recorded.</p>
                 </div>
+                <p id="mic-note" role="status">The sphere moves with your voice. Nothing is recorded.</p>
             </div>
         </section>
 
-        <section id="about" class="panel about" data-ink="#0e1416" data-accent="#d62612">
-            <img class="portrait" src="images/profile.webp" width="500" height="624" alt="Jyotirmoy Laha looking to one side against a blue sky">
+        <section id="about" class="panel about">
+            <div class="portrait" data-stage="portrait" data-yaw="0.1" data-zoom="0.92">
+                <img class="sky" src="images/profile-sky.webp" width="500" height="555" alt="">
+                <img class="cut" src="images/profile-cutout.webp" width="500" height="624" alt="Jyotirmoy Laha looking to one side against a blue sky">
+            </div>
             <div class="about-text">
                 <h2 class="statement">Hi, I’m Jyotirmoy. I’m a developer from West Bengal.</h2>
                 <p>I’m in my third year of BCA and I like building apps.</p>
@@ -92,115 +90,122 @@
 
         <section id="work" aria-labelledby="work-title">
         <h2 id="work-title" class="visually-hidden">Work</h2>
-        <article id="ambulance" class="panel chapter red" data-ink="#ffffff" data-accent="#ffd23f">
-            <h3 class="chapter-title">Ambulance</h3>
-            <div class="chapter-body">
+        <article id="ambulance" class="panel chapter">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">Ambulance</h3>
                     <p class="chapter-line">An app for booking ambulances.</p>
                     <p>One Android app for patients and drivers. The server offers each booking to the ambulance that can reach the pickup soonest by road, and widens the search if nobody answers. Patients and drivers can call each other inside the app without sharing phone numbers. I built this with a team.</p>
-                    <dl class="facts"><div><dt>for a driver to answer before the next one is asked</dt><dd>20 s</dd></div><div><dt>widest search around the pickup</dt><dd>80 km</dd></div><div><dt>in the pickup code that starts the trip</dt><dd>4 digits</dd></div></dl>
+                    <dl class="facts">
+                        <div><dt>for a driver to answer before the next one is asked</dt><dd>20 s</dd></div>
+                        <div><dt>widest search around the pickup</dt><dd>80 km</dd></div>
+                        <div><dt>in the pickup code that starts the trip</dt><dd>4 digits</dd></div>
+                    </dl>
                     <p class="built"><strong>Built with</strong> React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC and React.</p>
-                    
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="ambulance" data-yaw="-0.6" data-pitch="0.2" data-zoom="0.8"></div>
+                <div class="stage" aria-hidden="true" data-stage="ambulance" data-yaw="-0.62" data-pitch="0.27" data-zoom="0.8"></div>
             </div>
         </article>
 
-        <article id="smart-dialer" class="panel chapter green flip" data-ink="#d9fbe6" data-accent="#ff8a5c">
-            <h3 class="chapter-title">Smart Dialer</h3>
-            <div class="chapter-body">
+        <article id="smart-dialer" class="panel chapter flip">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">Smart Dialer</h3>
                     <p class="chapter-line">A calling app that can check for deepfake voices.</p>
                     <p>Calls travel over the internet, directly between two phones. While you talk, a model on your phone checks the other person’s voice and marks it as genuine, AI-generated or edited. The voice check runs entirely on the device, so no audio is sent anywhere for it.</p>
-                    <dl class="facts"><div><dt>genuine, AI-generated or edited</dt><dd>3 verdicts</dd></div><div><dt>checked during the call, with a timeline to replay after</dt><dd>Live</dd></div></dl>
+                    <dl class="facts">
+                        <div><dt>genuine, AI-generated or edited</dt><dd>3 verdicts</dd></div>
+                        <div><dt>checked during the call, with a timeline to replay after</dt><dd>Live</dd></div>
+                    </dl>
                     <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose, WebRTC, ONNX Runtime, PyTorch, FastAPI, PostgreSQL and Firebase.</p>
-                    
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="handset" data-yaw="0.45" data-pitch="0.1" data-zoom="0.88"></div>
+                <div class="stage" aria-hidden="true" data-stage="dialer" data-yaw="0.42" data-pitch="0.08" data-zoom="0.84"></div>
             </div>
         </article>
 
-        <article id="audio-insight" class="panel chapter blue" data-ink="#c8d3ff" data-accent="#ffffff">
-            <h3 class="chapter-title">Audio Insight</h3>
-            <div class="chapter-body">
+        <article id="audio-insight" class="panel chapter">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">Audio Insight</h3>
                     <p class="chapter-line">A tool for speech and audio analysis.</p>
                     <p>It cleans up the sound, works out who is speaking and writes a timed transcript in Hindi, Bengali or English. Each speaker gets their own timeline of speech, silence and tone of voice. I built this with a team.</p>
-                    <dl class="facts"><div><dt>detected sentence by sentence</dt><dd>3 languages</dd></div><div><dt>transcript and timeline</dt><dd>Per speaker</dd></div></dl>
+                    <dl class="facts">
+                        <div><dt>detected sentence by sentence</dt><dd>3 languages</dd></div>
+                        <div><dt>transcript and timeline</dt><dd>Per speaker</dd></div>
+                    </dl>
                     <p class="built"><strong>Built with</strong> Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript and Docker.</p>
-                    
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="spectrum" data-yaw="-0.35" data-pitch="0.5" data-zoom="0.88"></div>
+                <div class="stage" aria-hidden="true" data-stage="audio" data-yaw="-0.3" data-pitch="0.48" data-zoom="0.72"></div>
             </div>
         </article>
 
-        <article id="social-pulse" class="panel chapter plum flip" data-ink="#ffc4e6" data-accent="#ffb02e">
-            <h3 class="chapter-title">Social Pulse</h3>
-            <div class="chapter-body">
+        <article id="social-pulse" class="panel chapter flip">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">Social Pulse</h3>
                     <p class="chapter-line">A dashboard for social media trends.</p>
                     <p>You pick the topics you care about and it brings the public posts about them into one place. It groups similar posts together, shows the overall mood and can send an email when something picks up. I worked on this as part of a team.</p>
                     <p class="built"><strong>Built with</strong> React, TypeScript, Node.js, Express, Python, FastAPI and PostgreSQL.</p>
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="network" data-yaw="0.3" data-pitch="0.15" data-zoom="0.95"></div>
+                <div class="stage" aria-hidden="true" data-stage="social" data-yaw="0.2" data-pitch="0.08" data-zoom="0.86"></div>
             </div>
         </article>
 
-        <article id="phatak-live" class="panel chapter yellow" data-ink="#0e1416" data-accent="#c4200d">
-            <h3 class="chapter-title">Phatak Live</h3>
-            <div class="chapter-body">
+        <article id="phatak-live" class="panel chapter">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">Phatak Live</h3>
                     <p class="chapter-line">Check if a rail gate is open or closed.</p>
                     <p>Tells you whether a railway level crossing in India is open, closing soon or closed, when it will reopen, and which train is behind it. The times come from train movements and are corrected for live delays. Free, with no ads, in English, Hindi and Bengali.</p>
-                    
                     <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose and live rail data.</p>
                     <p class="links"><a href="https://github.com/JyotirmoyLaha/phatak-live/releases/latest" target="_blank" rel="noopener noreferrer">Download the app</a><a href="https://github.com/JyotirmoyLaha/phatak-live" target="_blank" rel="noopener noreferrer">View the code</a></p>
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="crossing" data-yaw="-0.42" data-pitch="0.42" data-zoom="0.78"></div>
+                <div class="stage" aria-hidden="true" data-stage="crossing" data-yaw="-0.3" data-pitch="0.62" data-zoom="0.79"></div>
             </div>
         </article>
 
-        <article id="skycast" class="panel chapter sky flip" data-ink="#12385c" data-accent="#c4200d">
-            <h3 class="chapter-title">SkyCast</h3>
-            <div class="chapter-body">
+        <article id="skycast" class="panel chapter flip">
+            <div class="pin">
                 <div class="chapter-text">
+                    <h3 class="chapter-title">SkyCast</h3>
                     <p class="chapter-line">A simple weather app.</p>
                     <p>Search a city or use your location to see the forecast, air quality, wind, humidity and sunrise times on one screen.</p>
-                    
                     <p class="built"><strong>Built with</strong> JavaScript and a weather API.</p>
                     <p class="links"><a href="https://j-weather.onrender.com" target="_blank" rel="noopener noreferrer">Open SkyCast</a><a href="https://github.com/JyotirmoyLaha/j.weather" target="_blank" rel="noopener noreferrer">View the code</a></p>
                 </div>
-                <div class="stage" aria-hidden="true" data-shape="weather" data-yaw="-0.3" data-pitch="0.08" data-zoom="0.95"></div>
+                <div class="stage" aria-hidden="true" data-stage="weather" data-yaw="-0.2" data-pitch="0.06" data-zoom="0.86"></div>
             </div>
         </article>
 
         </section>
 
-        <section id="experience" class="panel experience" data-ink="#0e1416" data-accent="#d62612">
-            <h2>Experience</h2>
-            <article>
+        <section id="experience" class="panel record">
+            <div class="record-head">
+                <h2>Experience</h2>
                 <p class="when">Aug 2026 to present</p>
-                <div>
-                    <h3>Research and Development Intern</h3>
-                    <p class="where">Ramakrishna Mission Vidyamandira, Belur Math, Howrah<br>Department of Computer Science and Electronics</p>
-                    <p>A research internship in the college’s R&amp;D Cell. I help with active research projects and experiments, review literature, collect and analyse data, and document the results with the faculty and research team.</p>
-                </div>
-            </article>
+            </div>
+            <div class="record-text">
+                <h3>Research and Development Intern</h3>
+                <p class="where">Ramakrishna Mission Vidyamandira, Belur Math, Howrah<br>Department of Computer Science and Electronics</p>
+                <p>A research internship in the college’s R&amp;D Cell. I help with active research projects and experiments, review literature, collect and analyse data, and document the results with the faculty and research team.</p>
+            </div>
+            <div class="stage" aria-hidden="true" data-stage="flask" data-yaw="-0.35" data-pitch="0.24" data-zoom="0.8"></div>
         </section>
 
-        <section id="education" class="panel experience" data-ink="#0e1416" data-accent="#d62612">
-            <h2>Education</h2>
-            <article>
+        <section id="education" class="panel record">
+            <div class="record-head">
+                <h2>Education</h2>
                 <p class="when">2024 to present</p>
-                <div>
-                    <h3>Bachelor of Computer Applications</h3>
-                    <p class="where">Dr. B.C. Roy Academy of Professional Courses, Durgapur</p>
-                    <p>Third year, focused on AI, machine learning and web development.</p>
-                </div>
-            </article>
+            </div>
+            <div class="record-text">
+                <h3>Bachelor of Computer Applications</h3>
+                <p class="where">Dr. B.C. Roy Academy of Professional Courses, Durgapur</p>
+                <p>Third year, focused on AI, machine learning and web development.</p>
+            </div>
+            <div class="stage" aria-hidden="true" data-stage="cap" data-yaw="-0.35" data-pitch="0.24" data-zoom="0.86"></div>
         </section>
 
-        <section id="stack" class="panel stack" data-ink="#0e1416" data-accent="#d62612">
+        <section id="stack" class="panel stack">
             <h2>Stack</h2>
             <dl>
                 <div><dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind, Vite, TanStack Query, Three.js</dd></div>
@@ -208,25 +213,25 @@
                 <div><dt>Backend and data</dt><dd>Python, FastAPI, Flask, Node.js, Express, Go, PostgreSQL, Redis, Celery, SQLAlchemy, Alembic, Firebase, Open Quantum Safe</dd></div>
                 <div><dt>AI and ML</dt><dd>PyTorch, Hugging Face, Whisper, ONNX Runtime, OpenCV, vLLM</dd></div>
                 <div><dt>Tools and hosting</dt><dd>Docker, Git, GitHub, Playwright, Puppeteer, Pytest, Vitest, Postman, Render, Vercel, Netlify</dd></div>
-                </dl>
+            </dl>
             <div class="activity">
-                <div id="graph" class="graph" role="img" aria-label="GitHub contributions" tabindex="0"></div>
-                <p><a id="graph-total" href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub contributions</a></p>
+                <div id="graph" class="stage graph" role="img" aria-label="GitHub contributions" data-stage="city" data-yaw="-0.12" data-pitch="0.56" data-zoom="0.96"></div>
+                <p><a id="graph-total" href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub contributions</a><span id="graph-day"></span></p>
             </div>
         </section>
 
-        <section id="journal" class="panel journal" data-ink="#0e1416" data-accent="#d62612">
+        <section id="journal" class="panel journal">
             <h2>Journal</h2>
             <ul id="home-posts" class="rows"></ul>
             <a class="button line" href="#blog">Read all entries</a>
         </section>
 
-        <section id="contact" class="panel contact" data-ink="#e1e6e8" data-accent="#ff4a30">
+        <section id="contact" class="panel contact">
             <div class="contact-main">
                 <h2>Let’s build something.</h2>
                 <a class="mail" href="mailto:jyotirmoy713128@gmail.com">jyotirmoy713128@gmail.com</a>
             </div>
-            <div class="stage" aria-hidden="true" data-shape="at" data-yaw="-0.3" data-zoom="0.95"></div>
+            <div class="stage" aria-hidden="true" data-stage="at" data-yaw="-0.22" data-pitch="0.08" data-zoom="0.92"></div>
             <footer>
                 <a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/jyotirmoylaha2005/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -237,13 +242,13 @@
         </section>
     </div>
 
-    <section id="blog-list" class="panel reading" data-ink="#0e1416" data-accent="#d62612" hidden>
+    <section id="blog-list" class="panel reading" hidden>
         <a class="back" href="#journal">Back to home</a>
         <h1>Journal</h1>
         <ul id="all-posts" class="rows"></ul>
     </section>
 
-    <article id="blog-detail" class="panel reading" data-ink="#0e1416" data-accent="#d62612" hidden>
+    <article id="blog-detail" class="panel reading" hidden>
         <a class="back" href="#blog">All entries</a>
         <h1 id="detail-title"></h1>
         <p id="detail-date" class="where"></p>
