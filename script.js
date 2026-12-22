@@ -1,5 +1,5 @@
-/* Page behaviour: hero name, microphone, navigation, journal, contribution graph */
-const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Page behaviour: microphone, things arriving, navigation, journal, contribution graph.
+   The 3D objects are in scene/ and read window.voice and window.contributions. */
 const $ = id => document.getElementById(id);
 
 // Refreshing always starts from the top of the page, unless a journal entry is open
@@ -17,52 +17,9 @@ function escapeHTML(value) {
         .replace(/'/g, '&#39;');
 }
 
-/* ===================== SPLASH =====================
-   sculpture.js reads window.splashAct to know which shape to hold. Any key, click,
-   tap or scroll skips it. Reading a journal link goes straight to the page. */
-(function initSplash() {
-    const splash = $('splash');
-    const root = document.documentElement;
-    let lifted = false;
-    const timers = [];
-
-    function finish() {
-        splash.hidden = true;
-        root.classList.remove('splashing');
-    }
-    function lift() {
-        if (lifted) return;
-        lifted = true;
-        timers.forEach(clearTimeout);
-        window.splashAct = '';
-        splash.classList.add('lift');
-        dispatchEvent(new Event('splash-lift'));
-        setTimeout(finish, 1000);
-        ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => removeEventListener(e, lift));
-    }
-
-    if (STILL || location.hash) {
-        lifted = true;
-        window.splashAct = '';
-        finish();
-        return;
-    }
-    root.classList.add('splashing');
-    window.splashAct = 'wave';
-    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, lift, { passive: true }));
-    // The clock starts with the first particle frame, so a slow phone still sees all of it
-    const waiting = setTimeout(lift, 4000);
-    timers.push(waiting);
-    addEventListener('sculpture-ready', () => {
-        if (lifted) return;
-        clearTimeout(waiting);
-        timers.push(setTimeout(() => { window.splashAct = 'name'; }, 1500), setTimeout(lift, 3300));
-    }, { once: true });
-})();
-
 /* ===================== MICROPHONE =====================
-   Audio is measured in the browser and never recorded or sent. The sculpture and
-   the hero letters read window.voice. */
+   Audio is measured in the browser and never recorded or sent. The letters and
+   the 3D objects read window.voice. */
 (function initVoice() {
     const button = $('mic');
     const note = $('mic-note');
@@ -128,92 +85,44 @@ function escapeHTML(value) {
     document.addEventListener('visibilitychange', () => { if (document.hidden && window.voice.on) stop(); });
 })();
 
-/* ===================== HERO NAME =====================
-   Each letter's width axis moves with the pointer, or with the visitor's voice.
-   Widths are balanced against each other so the line always keeps its length. */
-(function initName() {
-    const lines = [...document.querySelectorAll('.name-line')].map(line => {
-        const letters = [...line.textContent].map(ch => {
-            const span = document.createElement('span');
-            span.textContent = ch;
-            return span;
+/* ===================== ARRIVING =====================
+   Text rises into place the first time it comes into view, one item after another. */
+(function initArrivals() {
+    const groups = ['.hero-foot > *', '.about-text > *', '.chapter-text > *', '.record-head > *', '.record-text > *', '.stack h2, .stack dl > div', '.journal > h2, .journal .rows > li, .journal > .button', '.contact-main > *'];
+    const watch = new IntersectionObserver(entries => {
+        entries.filter(e => e.isIntersecting).forEach(e => {
+            e.target.classList.add('in');
+            watch.unobserve(e.target);
         });
-        line.replaceChildren(...letters);
-        return { el: line, letters, widths: letters.map(() => 100) };
-    });
-    const name = $('name');
-    if (STILL) return;
-
-    const pointer = { x: 0, y: 0, active: false };
-    // The sweep through the letters starts as the splash lifts
-    let intro = $('splash').hidden ? performance.now() + 250 : Infinity;
-    addEventListener('splash-lift', () => { intro = performance.now() + 300; });
-    let visible = true, running = false;
-
-    function frame(now) {
-        const swept = (now - intro) / 1500;
-        let moving = swept < 1.3 || window.voice.on;
-        lines.forEach(line => {
-            const n = line.letters.length;
-            const box = pointer.active ? line.el.getBoundingClientRect() : null;
-            const near = box ? Math.max(0, 1 - Math.abs(pointer.y - (box.top + box.height / 2)) / (box.height * 1.4)) : 0;
-            const raw = line.letters.map((_, i) => {
-                const at = (i + 0.5) / n;
-                if (window.voice.on) return window.voice.bands[1 + Math.floor(at * 10)] * 1.6;
-                if (swept < 1.3) return Math.exp(-Math.pow((at - swept) * 4.5, 2));
-                return box ? near * Math.exp(-Math.pow((at - (pointer.x - box.left) / box.width) * 4, 2)) : 0;
-            });
-            const mean = raw.reduce((a, b) => a + b, 0) / n;
-            line.letters.forEach((span, i) => {
-                const goal = Math.max(62, Math.min(125, 100 + (raw[i] - mean) * 72));
-                const next = line.widths[i] + (goal - line.widths[i]) * 0.16;
-                if (Math.abs(next - line.widths[i]) > 0.05) {
-                    moving = true;
-                    line.widths[i] = next;
-                    span.style.fontStretch = next.toFixed(1) + '%';
-                }
-            });
-        });
-        running = moving && visible;
-        if (running) requestAnimationFrame(frame);
-    }
-    const wake = () => { if (!running && visible) { running = true; requestAnimationFrame(frame); } };
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(name);
-    addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-        wake();
-    }, { passive: true });
-    $('mic').addEventListener('click', () => setTimeout(wake, 400));
-    setInterval(() => { if (window.voice.on) wake(); }, 500);
-    wake();
+    }, { rootMargin: '0px 0px -8% 0px' });
+    window.addArrivals = () => groups.forEach(selector => document.querySelectorAll(selector).forEach(el => {
+        if (el.classList.contains('rise')) return;
+        el.classList.add('rise');
+        el.style.setProperty('--i', Math.min(7, [...el.parentElement.children].indexOf(el)));
+        if (el.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+        else watch.observe(el);
+    }));
 })();
 
 /* ===================== NAVIGATION ===================== */
 (function initNav() {
     const nav = $('nav');
     const toggle = $('menu-toggle');
-    const panels = [...document.querySelectorAll('[data-ink]')];
+    const links = [...nav.querySelectorAll('nav a[href^="#"]')].map(a => ({ a, section: document.querySelector(a.hash) }));
     let queued = false;
 
-    // The bar takes the colour of whichever panel is behind it
-    function paint() {
+    // Mark the section being read
+    function mark() {
         queued = false;
-        const under = panels.find(p => {
-            const r = p.getBoundingClientRect();
-            return r.height && r.top <= 32 && r.bottom > 32;
+        links.forEach(({ a, section }) => {
+            const r = section.getBoundingClientRect(), on = r.height > 0 && r.top <= innerHeight * 0.45 && r.bottom > innerHeight * 0.45;
+            if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
-        if (!under) return;
-        const style = getComputedStyle(under);
-        nav.style.setProperty('--bg', style.getPropertyValue('--bg'));
-        nav.style.setProperty('--fg', style.getPropertyValue('--fg'));
     }
-    window.paintNav = paint;
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-    addEventListener('resize', paint);
-    paint();
+    window.markNav = mark;
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    addEventListener('resize', mark);
+    mark();
 
     function setMenu(open) {
         nav.classList.toggle('open', open);
@@ -260,6 +169,8 @@ function renderPost(content) {
     $('home-posts').innerHTML = HOME_POSTS.map(id => blogPosts.find(p => p.id === id)).filter(Boolean).map(postRow).join('');
     $('all-posts').innerHTML = newest.map(postRow).join('');
 
+    window.addArrivals();
+
     const views = { home: $('home-view'), list: $('blog-list'), post: $('blog-detail') };
     const title = document.title;
     const scrolls = { home: 0, list: 0 };
@@ -301,7 +212,7 @@ function renderPost(content) {
             // Section names never stay in the address, so refreshing can't get stuck on one
             if (hash) history.replaceState(null, '', location.pathname + location.search);
         }
-        window.paintNav();
+        window.markNav();
     }
 
     // Section links: scroll there without touching the address
@@ -316,7 +227,7 @@ function renderPost(content) {
             show('home');
             document.title = title;
             target.scrollIntoView({ behavior: 'instant' });
-            window.paintNav();
+            window.markNav();
         } else target.scrollIntoView();
         // Move keyboard focus along with the view
         target.setAttribute('tabindex', '-1');
@@ -327,28 +238,21 @@ function renderPost(content) {
     route();
 })();
 
-/* ===================== CONTRIBUTIONS ===================== */
+/* ===================== CONTRIBUTIONS =====================
+   scene/pieces.js builds these into a small city and says which day is under the pointer. */
 (function initContributions() {
     const graph = $('graph');
     const total = $('graph-total');
+    const dated = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    addEventListener('contribution-picked', ({ detail: day }) => { $('graph-day').textContent = day ? `${day.count} on ${dated(day.date)}` : ''; });
     fetch('https://github-contributions-api.jogruber.de/v4/JyotirmoyLaha?y=last')
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(data => {
-            const days = data.contributions;
-            const cells = document.createDocumentFragment();
-            const lead = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
-            days.forEach((day, i) => {
-                const cell = document.createElement('i');
-                cell.className = 'l' + Number(day.level);
-                cell.title = `${day.count} on ${day.date}`;
-                if (i === 0) cell.style.gridRowStart = lead + 1;
-                cells.append(cell);
-            });
-            graph.replaceChildren(cells);
+            window.contributions = data.contributions;
+            dispatchEvent(new CustomEvent('contributions', { detail: data.contributions }));
             const count = Number(data.total.lastYear).toLocaleString('en-IN');
             total.textContent = `${count} contributions on GitHub in the last year`;
             graph.setAttribute('aria-label', total.textContent);
-            graph.scrollLeft = graph.scrollWidth;
         })
         .catch(() => {
             graph.hidden = true;

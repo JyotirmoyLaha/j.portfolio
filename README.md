@@ -2,9 +2,9 @@
 
 My portfolio: [jyotirmoy-portfolio.onrender.com](https://jyotirmoy-portfolio.onrender.com)
 
-<a href="https://jyotirmoy-portfolio.onrender.com"><img src="images/portfolio.webp" alt="Portfolio hero: the name Jyotirmoy Laha in large letters with a particle sphere" width="100%"></a>
+<a href="https://jyotirmoy-portfolio.onrender.com"><img src="images/portfolio.webp" alt="Portfolio hero: the name Jyotirmoy Laha in glossy 3D letters beside a pearl sphere" width="100%"></a>
 
-One particle sculpture follows you down the page and rebuilds itself for each project: a voice sphere, an ambulance, a phone handset, a spectrum, a rail crossing, the weather. Press **Talk to it** and the sphere and the letters move with your voice. The sound is measured in your browser and is never recorded or sent.
+A small 3D studio runs behind the whole page. The opening is a sound wave that turns into my name, and every project has its own scene that plays while you scroll: an ambulance being tracked, a call being checked, a microphone and the sound around it, posts sorting themselves into topics, a train closing a rail gate, and rain clearing into sun. My year on GitHub is a city you can hover over. Press **Talk to it** and the sphere and the letters move with your voice. The sound is measured in your browser and is never recorded or sent.
 
 ## Work
 
@@ -17,23 +17,26 @@ One particle sculpture follows you down the page and rebuilds itself for each pr
 | **[Phatak Live](https://github.com/JyotirmoyLaha/phatak-live)** | Whether a rail gate is open, when it reopens, and the train behind it | Kotlin, Jetpack Compose |
 | **[SkyCast](https://j-weather.onrender.com)** | Weather, air quality and forecast ([code](https://github.com/JyotirmoyLaha/j.weather)) | JavaScript |
 
-The page opens with those particles as a sound wave that turns into my name. Any key, tap or scroll skips it.
-
 ## How it is made
 
-Plain HTML, CSS and JavaScript, with no framework or animation library.
+Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) for the 3D. There are no model files: every object is built in code, and the balloon letters are inflated from the page's own font.
 
 | File | Purpose |
 |---|---|
 | `index.html` | All page content |
-| `styles.css` | Layout, colour panels and type (Archivo, self-hosted in `fonts/`) |
-| `sculpture.js` | The WebGL particles. Add `data-shape` to an element to give them a place to form, and `data-ink` to a panel to set their colour there |
-| `script.js` | Hero letters, microphone, navigation, journal, contribution graph |
+| `styles.css` | Layout, type (Archivo, self-hosted in `fonts/`) and the `--paper` colour behind each section |
+| `scene/main.js` | Puts an object wherever the page has a `data-stage` element, and blends the backdrop between sections |
+| `scene/studio.js` | Renderer, softbox lighting, soft shadows and camera |
+| `scene/inflate.js` | Turns letters and drawings into balloon-like solids |
+| `scene/hero.js`, `scene/projects.js`, `scene/pieces.js` | The objects themselves |
+| `scene/kit.js` | Materials and basic shapes they share |
+| `script.js` | Microphone, navigation, journal and text arriving on scroll |
+| `boot.js` | Checks for WebGL before the first paint, so the plain version never flashes up |
 | `blog-posts.js` | Journal entries, shown at `#blog` and `#blog/:id` |
 | `resume/resume.html` | Source of the résumé PDF. Edit it, then print to PDF (A4, no margins) as `Jyotirmoy_Laha_Resume.pdf` |
 | `cli-card/` | The `npx jyotirmoy-laha` terminal card |
 
-With `prefers-reduced-motion` on, the splash is skipped, the particles hold still and nothing animates.
+With `prefers-reduced-motion` on, the scenes hold still and nothing animates. Without WebGL the page falls back to ordinary text and pictures, and when a browser draws 3D on the processor it gets lighter versions of the same scenes.
 
 ## Run it
 
