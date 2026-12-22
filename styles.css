@@ -86,7 +86,6 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 28px; }
 .hero-line { flex: 0 1 25ch; margin-right: 12px; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.3; font-weight: 500; text-wrap: balance; }
 .hero-mic { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-.hero-mic { padding-right: 64px; }
 .hero-mic p { max-width: 25ch; font-size: .95rem; line-height: 1.35; }
 
 /* ---------- About ---------- */
@@ -119,7 +118,6 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .built { margin-top: 1.3rem; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 1.4rem; font-weight: 700; font-size: 1.15rem; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
-
 
 /* Titles stretch open as they arrive */
 @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
@@ -163,7 +161,7 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .contact h2 { font-size: clamp(3.2rem, 9.4vw, 10rem); font-weight: 850; line-height: .88; letter-spacing: -.035em; }
 .mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2rem; font-size: clamp(1.15rem, 2.2vw, 2rem); font-weight: 600; }
 .contact .stage { min-height: 320px; }
-.contact footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-right: 84px; font-weight: 600; }
+.contact footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; font-weight: 600; }
 .contact footer a { display: inline-flex; align-items: center; min-height: 44px; }
 #copy { min-height: 44px; margin-left: auto; }
 #copy code { font: inherit; }
@@ -179,22 +177,9 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
 .prose pre { overflow-x: auto; margin: 1.8em 0; padding: 22px; background: var(--ink); color: var(--fog); font: 400 .92rem/1.6 ui-monospace, Consolas, monospace; }
 .prose code { font: .92em ui-monospace, Consolas, monospace; background: #0e141614; padding: .1em .35em; }
 
-/* ---------- Chat assistant, in the site's colours ---------- */
-#jchat-wrapper {
-    --jc-accent-1: #ff4a30; --jc-accent-2: var(--red); --jc-accent-3: var(--red);
-    --jc-surface-0: var(--ink); --jc-surface-1: #182124; --jc-surface-2: #212c30; --jc-surface-3: #2c393e;
-    --jc-text-primary: #eef2f3; --jc-text-secondary: #b4c0c4; --jc-text-muted: #93a1a6;
-    --jc-glow: transparent; --jc-radius: 12px;
-}
-#jchat-bubble { width: 54px; height: 54px; right: 20px; bottom: 20px; background: var(--ink); border-color: var(--fog); box-shadow: none; animation: none; z-index: 9; }
-
 @media (min-width: 761px) and (max-aspect-ratio: 1) {
     .panel > .hero-stage { right: 6vw; bottom: 17svh; width: 82vw; height: 54svh; }
 }
-
-#jchat-new, #jchat-close { width: 40px; height: 40px; }
-#jchat-input, #jchat-send { min-height: 44px; }
-#jchat-send { min-width: 44px; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
@@ -207,7 +192,7 @@ h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); font-weight: 750; font-stretch: 100%
     .panel > .hero-stage { right: 0; left: 0; bottom: auto; top: 27svh; width: 100%; height: 40svh; }
     .hero-foot { gap: 16px; }
     .hero-line { flex-basis: 100%; }
-    .hero-mic { margin: 0; padding: 0; gap: 16px; flex-wrap: wrap; }
+    .hero-mic { margin: 0; gap: 16px; flex-wrap: wrap; }
     .hero-mic p { flex-basis: 100%; max-width: 32ch; padding-right: 0; }
 
     .about, .experience article, .stack dl > div { grid-template-columns: 1fr; }

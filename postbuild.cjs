@@ -62,8 +62,7 @@ staticFiles.forEach(file => {
 
 // 3. Copy folders
 const folders = [
-  { src: 'images', dest: distDir },
-  { src: 'portfolio-chatbot/frontend', dest: path.join(distDir, 'portfolio-chatbot') }
+  { src: 'images', dest: distDir }
 ];
 
 folders.forEach(folder => {
