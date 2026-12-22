@@ -158,52 +158,39 @@ Year: 3rd Year
 College Subjects (Curriculum): DBMS, Software Engineering, Operating System
 Self-Learning (alongside college): Advanced Python, AI/ML, Web Technologies, Core CS fundamentals
 
+[EXPERIENCE]
+Research and Development Intern, R&D Cell, Department of Computer Science and Electronics,
+Ramakrishna Mission Vidyamandira, Belur Math, Howrah (August 2026 to present)
+Work: assisting active research projects and experiments, literature reviews, data collection, analysis and documentation
+
 [PROJECTS]
-1. Phatak Live (Rail-Gate Knower) — Android app showing whether any railway level crossing (phatak) in India is open, closing soon or closed, when it reopens, and the train behind it. Gate status is computed from train movements and timetables, adjusted with live train delays. Works in English, Hindi and Bengali; no ads, no tracking.
+1. Ambulance — One Android app for patients and drivers. Offers each booking to the ambulance that can reach the pickup soonest by road, with fares agreed up front, live tracking, a pickup code and in-app calls. Includes an admin dashboard.
+   Stack: React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC, React
+
+2. Smart Dialer — Internet calling app for Android that checks the caller's voice during the call and marks it as genuine, AI-generated or edited. The voice check runs on the phone.
+   Stack: Kotlin, Jetpack Compose, WebRTC, ONNX Runtime, PyTorch, FastAPI, PostgreSQL, Firebase
+
+3. Audio Insight — Speech and audio analysis. Cleans up a recording, separates the speakers and writes a timed transcript in Hindi, Bengali or English, with a timeline for each speaker.
+   Stack: Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript, Docker
+
+4. Social Pulse — Dashboard for social media trends. Brings public posts on chosen topics into one place, groups similar posts, shows the overall mood and can send email alerts. Team project.
+   Stack: React, TypeScript, Node.js, Express, Python, FastAPI, PostgreSQL
+
+5. Phatak Live (Rail-Gate Knower) — Android app showing whether any railway level crossing (phatak) in India is open, closing soon or closed, when it reopens, and the train behind it. Gate status is computed from train movements and timetables, adjusted with live train delays. Works in English, Hindi and Bengali; no ads, no tracking.
    Stack: Kotlin, Jetpack Compose, Android
    Download APK: https://github.com/JyotirmoyLaha/phatak-live/releases/latest
    GitHub: https://github.com/JyotirmoyLaha/phatak-live
 
-2. Portfolio Website — HTML5, Tailwind CSS, JavaScript
-   Live Demo: https://jyotirmoy-portfolio.onrender.com/
-   GitHub: https://github.com/JyotirmoyLaha/j.portfolio
-
-3. J.SkyCast — Dynamic weather tracking dashboard with real-time API data
+6. J.SkyCast — Dynamic weather tracking dashboard with real-time API data
    Stack: JavaScript, Weather API, Tailwind CSS
    Live Demo: https://j-weather.onrender.com/
    GitHub: https://github.com/JyotirmoyLaha/j.weather
-
-4. AI Resume Analyzer — NLP-based resume evaluation platform, identifies skill gaps against job roles
-   Stack: Python, FastAPI, NLP
-   Live Demo: https://ai-resume-analyzer-hhhb.onrender.com/
-   GitHub Frontend: https://github.com/JyotirmoyLaha/ai_resume_analyzer_frontend
-   GitHub Backend: https://github.com/JyotirmoyLaha/ai-resume-analyzer-backend
-
-5. Mess Manager — Firebase real-time expense tracker for hostel groups, Google auth, PDF reports
-   Stack: JavaScript, Firebase, Tailwind CSS
-   Live Demo: https://mess-maneger.onrender.com/
-   GitHub: https://github.com/JyotirmoyLaha/mess-maneger
-
-6. StudyVerse — Zen-inspired personal journal, cherry blossom aesthetic, Firebase, Google auth
-   Stack: HTML, CSS, JavaScript, Firebase
-   Live Demo: https://studyverse-vlzh.onrender.com/
-   GitHub: https://github.com/JyotirmoyLaha/studyverse
-
-7. In Progress — Something new being built, details coming soon
 
 [SKILLS]
 Frontend: HTML5, CSS3, JavaScript, React, React Native, Expo, Tailwind CSS, Vite
 Backend: Python, FastAPI, Flask, Firebase, SQLAlchemy, Alembic, SQL (MySQL), PostgreSQL, Open Quantum Safe (liboqs) / Post-Quantum Cryptography
 Tools: Git, GitHub, Postman, Render, Netlify
 Exploring: AI/ML, LangChain, TensorFlow, NLP, Generative AI
-
-[METHODOLOGY]
-1. Understand — Define the problem clearly
-2. Design — Plan the architecture
-3. Build — Write clean, modular code
-4. Test — Break it before users do
-5. Ship — Deploy with confidence
-6. Iterate — Learn and improve
 
 [EXTRACURRICULARS]
 - Active member of Entrepreneurship Development Cell (EDC) at BCRAPC
@@ -293,7 +280,7 @@ PERSONALITY TRAITS:
 
 SPECIAL BEHAVIORS:
 - For contact queries: Provide the email and profile links listed above. There is no public phone number; never invent one or any other detail
-- For project questions: Include tech stack and live links
+- For project questions: Include tech stack, and links only when one is listed above
 - For "who are you": Introduce yourself with personality, mention you're AI-powered
 - For greetings: Be warm and suggest what you can help with
 - If asked something unrelated: Politely redirect with humor
@@ -431,7 +418,7 @@ def generate_suggestions(user_message: str, bot_reply: str) -> list:
     if any(word in user_lower for word in ["hi", "hello", "hey", "who"]):
         suggestions = ["What projects has he built?", "What are his skills?", "How can I contact him?"]
     elif any(word in user_lower for word in ["project", "built", "work"]):
-        suggestions = ["Tell me about AI Resume Analyzer", "What's Mess Manager?", "Any live demos?"]
+        suggestions = ["How does the Ambulance app work?", "What is Smart Dialer?", "Any live demos?"]
     elif any(word in user_lower for word in ["skill", "tech", "stack", "know"]):
         suggestions = ["What's he learning now?", "Backend or frontend?", "Any AI/ML experience?"]
     elif any(word in user_lower for word in ["contact", "email", "phone", "reach"]):
