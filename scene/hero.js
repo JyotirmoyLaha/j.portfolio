@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { line } from './inflate.js';
 import { TAU, clamp, ramp, ease, Spring, gloss, mesh, group, ball, pill, tile, slab, catcher, bars } from './kit.js';
 import { PX, SMALL, quality } from './studio.js';
+import { sound } from './sound.js';
 
 const CORAL = '#ff5b42';
 
@@ -45,9 +46,20 @@ export function name(el) {
                 home.userData.wide = width * em / PX;
             });
         },
+        // The letters are thirteen keys: each one hops and plays its note
+        tap({ x, y }) {
+            const box = el.getBoundingClientRect(), cy = box.top + box.height / 2;
+            let best = null, near = 0.55;
+            letters.forEach(l => {
+                const home = l.at.parent, px = home.userData.left + l.x * em / PX, py = cy - home.position.y / PX - 0.345 * em / PX, d = Math.hypot((x - px) * PX / em * 1.3, (y - py) * PX / em);
+                if (d < near) { near = d; best = l; }
+            });
+            if (best) { best.lift.speed += 7; best.tiltX.speed -= 5; sound.pluck(best.n + 2, { gain: 0.2 }); }
+        },
         update({ t, dt, voice, screen, still }) {
             if (start === null) start = t;
-            const age = still ? 99 : t - start, listening = voice && voice.on;
+            const age = still ? 99 : t - start - 0.5, // the camera is still inside the pearl
+                listening = voice && voice.on;
             letters.forEach(l => {
                 const turn = 1.05 + l.along * 0.5 + l.row * 0.18, in_ = ramp(l.along * 0.3, l.along * 0.3 + 0.35, age);
                 // Before its turn each letter is a bar in a sound wave
@@ -125,13 +137,19 @@ export function voice() {
 
     const moons = [[0.13, CORAL, 1.04, 0.5, 0], [0.075, '#5b73ff', 1.12, -0.38, 2.4], [0.05, '#ffb21f', 0.98, 0.7, 4.2]].map(([r, c, far, speed, from]) => ({ m: mesh(ball(r, 32), gloss(c)), far, speed, from }));
     object.add(orb, ...moons.map(o => o.m));
+    let kick = 0;
 
     return {
         object,
-        update({ t, dt, voice: v }) {
+        tap() { kick = 1; sound.chord([0, 4, 7, 11]); },
+        update({ t, dt, voice: v, opening }) {
             uniforms.uTime.value = t;
             uniforms.uLevel.value = ease(uniforms.uLevel.value, v ? v.level : 0, 14, dt);
             if (v) v.bands.forEach((b, i) => { uniforms.uBands.value[i] = ease(uniforms.uBands.value[i], b, 16, dt); });
+            kick = ease(kick, 0, 2.6, dt);
+            if (kick > 0.002 && !v) { uniforms.uLevel.value = kick * 0.75; uniforms.uBands.value.fill(kick * 0.12); }
+            else if (!v) uniforms.uBands.value.forEach((b, i) => { uniforms.uBands.value[i] = ease(b, 0, 6, dt); });
+            orb.castShadow = opening < 0.25; // the camera starts inside it
             orb.rotation.y = t * 0.12;
             moons.forEach(o => {
                 const a = t * o.speed + o.from;

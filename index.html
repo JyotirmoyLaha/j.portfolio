@@ -54,10 +54,15 @@
             <a href="Jyotirmoy_Laha_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
             <a href="#contact">Contact</a>
         </nav>
+        <button id="sound" type="button" aria-label="Sound" aria-pressed="true"><i></i><i></i><i></i></button>
     </header>
 
     <!-- One 3D studio behind the whole page. Each data-stage element is a place for an object -->
     <canvas id="studio" aria-hidden="true"></canvas>
+    <div id="loading" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- Shown while the tour plays -->
+    <div id="film" hidden><button id="stop" type="button">Stop the tour</button><span id="film-time"></span></div>
 
     <main id="main">
     <div id="home-view">
@@ -66,14 +71,19 @@
                 <span class="name-line" aria-hidden="true">JYOTIRMOY</span>
                 <span class="name-line" aria-hidden="true">LAHA</span>
             </h1>
-            <div class="stage hero-stage" aria-hidden="true" data-stage="voice" data-pitch="0.12" data-zoom="0.92"></div>
+            <div class="scene hero-scene">
+                <div class="stage" data-stage="voice" data-pitch="0.12" data-zoom="0.96"></div>
+                <div class="control">
+                    <button id="mic" class="button line" type="button" aria-pressed="false">Talk to it</button>
+                    <p id="mic-note" class="said" role="status">It moves with your voice. Nothing is recorded.</p>
+                </div>
+            </div>
             <div class="hero-foot">
                 <p class="hero-line">I build Android apps, real&#8209;time systems and audio AI.</p>
                 <div class="actions">
                     <a class="button" href="#work">See the work</a>
-                    <button id="mic" class="button line" type="button" aria-pressed="false">Talk to it</button>
+                    <button id="play" class="button line" type="button">Play the tour</button>
                 </div>
-                <p id="mic-note" role="status">The sphere moves with your voice. Nothing is recorded.</p>
             </div>
         </section>
 
@@ -103,7 +113,10 @@
                     </dl>
                     <p class="built"><strong>Built with</strong> React Native, Expo, TypeScript, FastAPI, PostgreSQL, WebSocket, WebRTC and React.</p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="ambulance" data-yaw="-0.62" data-pitch="0.27" data-zoom="0.8"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="ambulance" data-yaw="-0.62" data-pitch="0.27" data-zoom="0.78"></div>
+                    <div class="control"><button class="button line poke" type="button">Sound the siren</button></div>
+                </div>
             </div>
         </article>
 
@@ -119,7 +132,10 @@
                     </dl>
                     <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose, WebRTC, ONNX Runtime, PyTorch, FastAPI, PostgreSQL and Firebase.</p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="dialer" data-yaw="0.42" data-pitch="0.08" data-zoom="0.84"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="dialer" data-yaw="0.42" data-pitch="0.08" data-zoom="0.84"></div>
+                    <div class="control"><button class="button line poke" type="button">Next caller</button><p class="said"></p></div>
+                </div>
             </div>
         </article>
 
@@ -135,7 +151,10 @@
                     </dl>
                     <p class="built"><strong>Built with</strong> Python, FastAPI, PyTorch, Whisper, ONNX Runtime, React, TypeScript and Docker.</p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="audio" data-yaw="-0.3" data-pitch="0.48" data-zoom="0.72"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="audio" data-yaw="-0.3" data-pitch="0.48" data-zoom="0.7"></div>
+                    <div class="control"><button class="button line poke" type="button">Send a sound</button></div>
+                </div>
             </div>
         </article>
 
@@ -147,7 +166,10 @@
                     <p>You pick the topics you care about and it brings the public posts about them into one place. It groups similar posts together, shows the overall mood and can send an email when something picks up. I worked on this as part of a team.</p>
                     <p class="built"><strong>Built with</strong> React, TypeScript, Node.js, Express, Python, FastAPI and PostgreSQL.</p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="social" data-yaw="0.2" data-pitch="0.08" data-zoom="0.86"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="social" data-yaw="0.2" data-pitch="0.08" data-zoom="0.86"></div>
+                    <div class="control"><button class="button line poke" type="button">Shuffle the posts</button></div>
+                </div>
             </div>
         </article>
 
@@ -160,7 +182,10 @@
                     <p class="built"><strong>Built with</strong> Kotlin, Jetpack Compose and live rail data.</p>
                     <p class="links"><a href="https://github.com/JyotirmoyLaha/phatak-live/releases/latest" target="_blank" rel="noopener noreferrer">Download the app</a><a href="https://github.com/JyotirmoyLaha/phatak-live" target="_blank" rel="noopener noreferrer">View the code</a></p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="crossing" data-yaw="-0.3" data-pitch="0.62" data-zoom="0.79"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="crossing" data-yaw="-0.3" data-pitch="0.62" data-zoom="0.79"></div>
+                    <div class="control"><button class="button line poke" type="button">Send a train</button><p class="said"></p></div>
+                </div>
             </div>
         </article>
 
@@ -173,40 +198,47 @@
                     <p class="built"><strong>Built with</strong> JavaScript and a weather API.</p>
                     <p class="links"><a href="https://j-weather.onrender.com" target="_blank" rel="noopener noreferrer">Open SkyCast</a><a href="https://github.com/JyotirmoyLaha/j.weather" target="_blank" rel="noopener noreferrer">View the code</a></p>
                 </div>
-                <div class="stage" aria-hidden="true" data-stage="weather" data-yaw="-0.2" data-pitch="0.06" data-zoom="0.86"></div>
+                <div class="scene">
+                    <div class="stage" data-stage="weather" data-yaw="-0.2" data-pitch="0.06" data-zoom="0.86"></div>
+                    <div class="control"><button class="button line poke" type="button">Change the weather</button><p class="said"></p></div>
+                </div>
             </div>
         </article>
 
         </section>
 
         <section id="experience" class="panel record">
-            <div class="record-head">
-                <h2>Experience</h2>
-                <p class="when">Aug 2026 to present</p>
-            </div>
-            <div class="record-text">
-                <h3>Research and Development Intern</h3>
-                <p class="where">Ramakrishna Mission Vidyamandira, Belur Math, Howrah<br>Department of Computer Science and Electronics</p>
+            <div class="chapter-text">
+                <h2 class="chapter-title">Experience</h2>
+                <h3 class="chapter-line">Research and Development Intern</h3>
+                <p class="where">Ramakrishna Mission Vidyamandira, Belur Math, Howrah<br>Department of Computer Science and Electronics<br>Aug 2026 to present</p>
                 <p>A research internship in the college’s R&amp;D Cell. I help with active research projects and experiments, review literature, collect and analyse data, and document the results with the faculty and research team.</p>
             </div>
-            <div class="stage" aria-hidden="true" data-stage="flask" data-yaw="-0.35" data-pitch="0.24" data-zoom="0.8"></div>
+            <div class="scene">
+                <div class="stage" data-stage="flask" data-yaw="-0.35" data-pitch="0.2" data-zoom="0.8"></div>
+                <div class="control"><button class="button line poke" type="button">Turn up the heat</button></div>
+            </div>
         </section>
 
-        <section id="education" class="panel record">
-            <div class="record-head">
-                <h2>Education</h2>
-                <p class="when">2024 to present</p>
-            </div>
-            <div class="record-text">
-                <h3>Bachelor of Computer Applications</h3>
-                <p class="where">Dr. B.C. Roy Academy of Professional Courses, Durgapur</p>
+        <section id="education" class="panel record flip">
+            <div class="chapter-text">
+                <h2 class="chapter-title">Education</h2>
+                <h3 class="chapter-line">Bachelor of Computer Applications</h3>
+                <p class="where">Dr. B.C. Roy Academy of Professional Courses, Durgapur<br>2024 to present</p>
                 <p>Third year, focused on AI, machine learning and web development.</p>
             </div>
-            <div class="stage" aria-hidden="true" data-stage="cap" data-yaw="-0.35" data-pitch="0.24" data-zoom="0.86"></div>
+            <div class="scene">
+                <div class="stage" data-stage="cap" data-yaw="-0.35" data-pitch="0.24" data-zoom="0.84"></div>
+                <div class="control"><button class="button line poke" type="button">Throw the cap</button></div>
+            </div>
         </section>
 
         <section id="stack" class="panel stack">
-            <h2>Stack</h2>
+            <div class="head">
+                <h2>Stack</h2>
+                <p class="readout" id="key-name" aria-hidden="true">Press a key.</p>
+            </div>
+            <div class="stage keys" aria-hidden="true" data-stage="keys" data-pitch="0.98" data-zoom="0.93"></div>
             <dl>
                 <div><dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind, Vite, TanStack Query, Three.js</dd></div>
                 <div><dt>Mobile</dt><dd>Kotlin, Jetpack Compose, Kotlin Multiplatform, React Native, Expo, WebRTC</dd></div>
@@ -214,16 +246,25 @@
                 <div><dt>AI and ML</dt><dd>PyTorch, Hugging Face, Whisper, ONNX Runtime, OpenCV, vLLM</dd></div>
                 <div><dt>Tools and hosting</dt><dd>Docker, Git, GitHub, Playwright, Puppeteer, Pytest, Vitest, Postman, Render, Vercel, Netlify</dd></div>
             </dl>
-            <div class="activity">
-                <div id="graph" class="stage graph" role="img" aria-label="GitHub contributions" data-stage="city" data-yaw="-0.12" data-pitch="0.56" data-zoom="0.96"></div>
-                <p><a id="graph-total" href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub contributions</a><span id="graph-day"></span></p>
+        </section>
+
+        <section id="activity" class="panel activity" aria-labelledby="graph-total">
+            <div class="head">
+                <h2 id="graph-total">GitHub</h2>
+                <p class="readout"><a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer" id="graph-link">See my contributions on GitHub</a><span id="graph-day" aria-hidden="true"></span></p>
             </div>
+            <div id="graph" class="stage graph" role="img" aria-label="GitHub contributions" data-stage="city" data-pitch="0.6" data-zoom="0.97"></div>
         </section>
 
         <section id="journal" class="panel journal">
-            <h2>Journal</h2>
-            <ul id="home-posts" class="rows"></ul>
-            <a class="button line" href="#blog">Read all entries</a>
+            <div class="journal-side">
+                <h2>Journal</h2>
+                <div class="stage" aria-hidden="true" data-stage="book" data-yaw="0.32" data-pitch="0.62" data-zoom="0.92"></div>
+            </div>
+            <div class="journal-list">
+                <ul id="home-posts" class="rows"></ul>
+                <a class="button line" href="#blog">Read all entries</a>
+            </div>
         </section>
 
         <section id="contact" class="panel contact">
@@ -231,7 +272,10 @@
                 <h2>Let’s build something.</h2>
                 <a class="mail" href="mailto:jyotirmoy713128@gmail.com">jyotirmoy713128@gmail.com</a>
             </div>
-            <div class="stage" aria-hidden="true" data-stage="at" data-yaw="-0.22" data-pitch="0.08" data-zoom="0.92"></div>
+            <div class="scene">
+                <div class="stage" data-stage="at" data-pitch="0.3" data-zoom="0.76"></div>
+                <div class="control"><button class="button line poke" type="button">Copy my address</button></div>
+            </div>
             <footer>
                 <a href="https://github.com/JyotirmoyLaha" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/jyotirmoylaha2005/" target="_blank" rel="noopener noreferrer">LinkedIn</a>

@@ -88,7 +88,7 @@ function escapeHTML(value) {
 /* ===================== ARRIVING =====================
    Text rises into place the first time it comes into view, one item after another. */
 (function initArrivals() {
-    const groups = ['.hero-foot > *', '.about-text > *', '.chapter-text > *', '.record-head > *', '.record-text > *', '.stack h2, .stack dl > div', '.journal > h2, .journal .rows > li, .journal > .button', '.contact-main > *'];
+    const groups = ['.hero-foot > *', '.about-text > *', '.chapter-text > *', '.control', '.head > *', '.stack dl > div', '.journal-side > h2, .journal-list li, .journal-list > .button', '.contact-main > *'];
     const watch = new IntersectionObserver(entries => {
         entries.filter(e => e.isIntersecting).forEach(e => {
             e.target.classList.add('in');
@@ -170,6 +170,11 @@ function renderPost(content) {
     $('all-posts').innerHTML = newest.map(postRow).join('');
 
     window.addArrivals();
+    // Pointing at an entry turns a page of the book beside the list
+    $('home-posts').addEventListener('pointerover', e => {
+        const row = e.target.closest('li');
+        if (row && !row.contains(e.relatedTarget)) dispatchEvent(new Event('journal-row'));
+    });
 
     const views = { home: $('home-view'), list: $('blog-list'), post: $('blog-detail') };
     const title = document.title;
@@ -228,7 +233,8 @@ function renderPost(content) {
             document.title = title;
             target.scrollIntoView({ behavior: 'instant' });
             window.markNav();
-        } else target.scrollIntoView();
+        } else if (window.glide) window.glide(target);
+        else target.scrollIntoView();
         // Move keyboard focus along with the view
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
@@ -251,12 +257,12 @@ function renderPost(content) {
             window.contributions = data.contributions;
             dispatchEvent(new CustomEvent('contributions', { detail: data.contributions }));
             const count = Number(data.total.lastYear).toLocaleString('en-IN');
-            total.textContent = `${count} contributions on GitHub in the last year`;
-            graph.setAttribute('aria-label', total.textContent);
+            total.textContent = count;
+            $('graph-link').textContent = 'contributions on GitHub in the last year';
+            graph.setAttribute('aria-label', `${count} contributions on GitHub in the last year`);
         })
         .catch(() => {
             graph.hidden = true;
-            total.textContent = 'See my contributions on GitHub';
         });
 })();
 
