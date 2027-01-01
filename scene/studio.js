@@ -26,6 +26,29 @@ if (from > 0 && to > 0) {
         shadow /= float( TAPS );` + chunk[name].slice(to + ') * 0.2;'.length);
 }
 
+/* Colour grading, done where three turns light into screen colours, so it costs no extra pass.
+   The dark tones lean towards the colour of the paper and the light ones pick up a trace of it,
+   which makes every project look shot on its own film. All materials share these six numbers */
+const film = { low: new Float32Array([1, 1, 1]), high: new Float32Array([1, 1, 1]) };
+THREE.ShaderLib.physical.uniforms.gradeLow = { value: film.low };
+THREE.ShaderLib.physical.uniforms.gradeHigh = { value: film.high };
+chunk.tonemapping_pars_fragment = chunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `
+    uniform vec3 gradeLow, gradeHigh;
+    vec3 CustomToneMapping( vec3 color ) {
+        color = NeutralToneMapping( color );
+        float light = dot( color, vec3( .2126, .7152, .0722 ) );
+        color = max( mix( vec3( light ), color, 1.09 ), 0. );
+        return color * mix( gradeLow, gradeHigh, smoothstep( 0., .5, light ) );
+    }`);
+export function grade(paper) {
+    const top = Math.max(paper.r, paper.g, paper.b) || 1;
+    ['r', 'g', 'b'].forEach((c, i) => {
+        const hue = Math.pow(paper[c] / top, 2.2);
+        film.low[i] = 1 + (hue - 1) * 0.42;
+        film.high[i] = 1 + (hue - 1) * 0.06;
+    });
+}
+
 function softboxes(renderer) {
     const room = new THREE.Scene();
     const glow = (v, side) => new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), side: side || THREE.DoubleSide });
@@ -54,7 +77,7 @@ export function createStudio(canvas) {
     quality.lite = /basic render|swiftshader|llvmpipe|software/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
     chunk[name] = `#define SELF_SHADOW ${quality.lite ? 3 : 8}\n` + chunk[name];
     renderer.debug.checkShaderErrors = !!import.meta.env?.DEV; // checking makes every shader wait its turn
-    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMapping = THREE.CustomToneMapping;
     renderer.toneMappingExposure = 1.2;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -77,17 +100,31 @@ export function createStudio(canvas) {
 
     const camera = new THREE.PerspectiveCamera(26, 1, 1, 60);
 
-    /* The paper: a flat colour with a pool of light on it. Written straight in screen colours */
+    /* The paper: every section is its own coloured sheet with a pool of light on it. A sheet lies on
+       top of the one above it on the page, throws a soft shadow there, and its edge bows while the
+       page is moving. Written straight in screen colours; edges are in CSS pixels from the top */
     const paper = {
-        colour: { value: new THREE.Color() }, glow: { value: new THREE.Vector2(0.5, 0.5) }, size: { value: new THREE.Vector2(1, 1) }
+        colours: { value: [0, 1, 2, 3].map(() => new THREE.Color()) }, pools: { value: [0, 1, 2, 3].map(() => new THREE.Vector2(0.5, 0.5)) },
+        edges: { value: [1e6, 1e6, 1e6] }, bow: { value: 0 }, dim: { value: 0 }, size: { value: new THREE.Vector2(1, 1) }
     };
     const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
         uniforms: paper, depthTest: false, depthWrite: false, toneMapped: false,
         vertexShader: 'varying vec2 at; void main() { at = position.xy * .5 + .5; gl_Position = vec4(position.xy, 1., 1.); }',
-        fragmentShader: `uniform vec3 colour; uniform vec2 glow, size; varying vec2 at;
+        fragmentShader: `uniform vec3 colours[4]; uniform vec2 pools[4], size; uniform float edges[3], bow, dim; varying vec2 at;
+        vec3 sheet(vec3 colour, vec2 px, vec2 pool) {
+            vec2 d = (px - pool) / size.y;
+            return mix(colour, vec3(1.), .66 * exp(-dot(d, d) * 2.6));
+        }
         void main() {
-            vec2 d = (at - glow) * vec2(size.x / size.y, 1.);
-            vec3 c = mix(colour, vec3(1.), .66 * exp(-dot(d, d) * 2.6));
+            vec2 px = vec2(at.x, 1. - at.y) * size;
+            float across = at.x * 2. - 1., bend = bow * (1. - across * across);
+            vec3 c = sheet(colours[0], px, pools[0]);
+            for (int i = 0; i < 3; i ++) {
+                float d = px.y - edges[i] + bend;
+                c *= 1. - .11 * exp(min(d, 0.) / 34.) - .07 * exp(min(d, 0.) / 7.);
+                c = mix(c, sheet(colours[i + 1], px, pools[i + 1]), smoothstep(-.8, .8, d));
+            }
+            c *= 1. - dim * smoothstep(.45, 1.25, length((at - .5) * vec2(2., 1.7))); // darker corners while the tour plays
             float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
             gl_FragColor = vec4(c + (grain - .5) / 255., 1.);
         }`

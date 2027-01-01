@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { quality } from './studio.js';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toCreasedNormals, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const TAU = Math.PI * 2;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -44,10 +44,29 @@ export function mesh(geometry, material, x = 0, y = 0, z = 0) {
     m.castShadow = m.receiveShadow = true;
     return m;
 }
+/* Models that appear twice on the page are built once; every use gets copies that share the geometry */
+export const once = make => { let made; return () => (made = made || make()); };
 export const group = (...kids) => { const g = new THREE.Group(); if (kids.length) g.add(...kids); return g; };
 export const box = (w, h, d, r = 0.02, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2.01, h / 2.01, d / 2.01));
 export const ball = (r, detail = 40) => new THREE.SphereGeometry(r, detail, Math.round(detail * 0.7));
 export const pill = (r, length, sides = 14, round = 6) => new THREE.CapsuleGeometry(r, length, round, sides);
+
+/* Parts that never move against each other, joined into one mesh per material, so a model with
+   sixty parts is drawn in six steps */
+export function bake(...parts) {
+    const whole = group(...parts), byMaterial = new Map();
+    whole.updateMatrixWorld(true);
+    whole.traverse(m => {
+        if (!m.isMesh) return;
+        let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        Object.keys(g.attributes).forEach(k => { if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); });
+        if (!m.material.bumpMap && !m.material.normalMap && !m.material.map) g.deleteAttribute('uv');
+        g.applyMatrix4(m.matrixWorld);
+        if (!byMaterial.has(m.material)) byMaterial.set(m.material, []);
+        byMaterial.get(m.material).push(g);
+    });
+    return group(...[...byMaterial].map(([material, list]) => mesh(list.length > 1 ? mergeGeometries(list) : list[0], material)));
+}
 
 /* A disc or a wheel with rounded edges, facing z */
 export function puck(r, depth, soft = 0.03, sides = 48) {
